@@ -7,16 +7,12 @@ import type { Picks } from '../lib/bracket'
 interface ChampionResultProps {
   champion: Cuisine
   picks: Picks
-  name: string
-  onNameChange: (name: string) => void
   onReviewBracket: () => void
 }
 
 export function ChampionResult({
   champion,
   picks,
-  name,
-  onNameChange,
   onReviewBracket,
 }: ChampionResultProps) {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
@@ -35,9 +31,9 @@ export function ChampionResult({
   useEffect(() => {
     let alive = true
     let objectUrl: string | null = null
-    setStatus('Drawing your bracket…')
+    setStatus('Drawing the bracket…')
     setError('')
-    renderBracketPng(picks, name)
+    renderBracketPng(picks)
       .then((nextBlob) => {
         if (!alive) return
         objectUrl = URL.createObjectURL(nextBlob)
@@ -55,9 +51,9 @@ export function ChampionResult({
       alive = false
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
-  }, [picks, name])
+  }, [picks])
 
-  const filename = `ginkles-asian-bracket${name.trim() ? `-${name.trim().replace(/\s+/g, '-').toLowerCase()}` : ''}.png`
+  const filename = 'ginkles-asian-bracket.png'
 
   const copyImage = async () => {
     if (!blob) return
@@ -84,7 +80,7 @@ export function ChampionResult({
       await navigator.share({
         files: [file],
         title: 'Ginkles Asian Bracket',
-        text: `${champion.name} won the Ginkles Asian Bracket.`,
+        text: `${champion.dish} is Ginkle’s winning dish.`,
       })
       setStatus('Shared.')
     } catch (err) {
@@ -95,34 +91,25 @@ export function ChampionResult({
 
   return (
     <section className="space-y-5">
-      <div className="editorial-card overflow-hidden rounded-[1.75rem]">
+      <div className="apple-card overflow-hidden rounded-[28px]">
         <div className="relative">
           <img
             src={champion.photo}
-            alt={`${champion.dish}, signature dish of the champion ${champion.name}`}
-            className="dish-photo h-72 w-full object-cover sm:h-[28rem]"
+            alt={`${champion.dish}, Ginkle’s winning dish`}
+            className="dish-photo h-64 w-full object-cover sm:h-[26rem]"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-5 pb-5 pt-16 text-white">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">Champion · Toronto</p>
-            <h2 className="mt-1 font-display text-4xl leading-none sm:text-6xl">{champion.name}</h2>
-            <p className="mt-2 text-base text-white/90">{champion.dish}</p>
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent px-5 pb-5 pt-16 text-white">
+            <p className="text-[13px] font-medium text-white/80">Ginkle’s winning dish</p>
+            <h2 className="mt-1 text-[34px] font-semibold leading-none tracking-[-0.03em] sm:text-[48px]">
+              {champion.dish}
+            </h2>
+            <p className="mt-2 text-[17px] text-white/90">{champion.name}</p>
           </div>
         </div>
-        <div className="space-y-3 p-5">
-          <p className="text-sm text-ink/65">
-            Seed {champion.seed} takes the Ginkles Asian Bracket.
+        <div className="px-5 py-4">
+          <p className="text-[15px] text-secondary">
+            {champion.name} takes the Ginkles Asian Bracket.
           </p>
-          <label className="block">
-            <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.16em] text-sage">
-              Your name on the card
-            </span>
-            <input
-              value={name}
-              onChange={(event) => onNameChange(event.target.value)}
-              placeholder="Optional"
-              className="w-full rounded-full border border-black/8 bg-white px-4 py-2 outline-none ring-terra/30 focus:ring-2"
-            />
-          </label>
         </div>
       </div>
 
@@ -131,7 +118,7 @@ export function ChampionResult({
           type="button"
           onClick={copyImage}
           disabled={!blob}
-          className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-white disabled:opacity-50"
+          className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-blue px-4 text-[15px] font-medium text-white disabled:opacity-45"
         >
           <Copy size={16} />
           Copy Image
@@ -140,7 +127,7 @@ export function ChampionResult({
           type="button"
           onClick={saveImage}
           disabled={!blob}
-          className="inline-flex items-center gap-2 rounded-full bg-terra px-4 py-2.5 text-white disabled:opacity-50"
+          className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[15px] font-medium text-white disabled:opacity-45"
         >
           <Download size={16} />
           Save PNG
@@ -150,7 +137,7 @@ export function ChampionResult({
             type="button"
             onClick={shareImage}
             disabled={!blob}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-ink ring-1 ring-black/8 disabled:opacity-50"
+            className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[15px] font-medium text-ink ring-1 ring-black/8 disabled:opacity-45"
           >
             <Share2 size={16} />
             Share Image
@@ -159,23 +146,23 @@ export function ChampionResult({
         <button
           type="button"
           onClick={onReviewBracket}
-          className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-ink ring-1 ring-black/8"
+          className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[15px] font-medium text-ink ring-1 ring-black/8"
         >
           Review bracket
         </button>
       </div>
 
       {status ? (
-        <p className="inline-flex items-center gap-2 text-sm text-ink">
+        <p className="inline-flex items-center gap-2 text-[15px] text-ink">
           {status.startsWith('Drawing') ? null : <Check size={16} />}
           {status}
         </p>
       ) : null}
-      {error ? <p className="text-sm text-terra">{error}</p> : null}
+      {error ? <p className="text-[15px] text-[#d70015]">{error}</p> : null}
 
-      <div className="editorial-card overflow-hidden rounded-[1.5rem] p-3">
-        <p className="mb-2 px-1 text-sm text-ink/60">
-          Your share card. On a phone, long-press the image to copy or save.
+      <div className="apple-card overflow-hidden rounded-[24px] p-3">
+        <p className="mb-2 px-1 text-[13px] text-secondary">
+          Share card. On a phone, long-press the image to copy or save.
         </p>
         {previewUrl ? (
           <img
@@ -184,7 +171,7 @@ export function ChampionResult({
             className="w-full rounded-2xl"
           />
         ) : (
-          <div className="flex h-48 items-center justify-center text-sm text-ink/55">
+          <div className="flex h-48 items-center justify-center text-[15px] text-tertiary">
             Preparing the championship card…
           </div>
         )}

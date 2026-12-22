@@ -24,29 +24,33 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
 
   if (!left || !right) {
     return (
-      <div className="editorial-card rounded-3xl p-8 text-center">
-        <p className="font-display text-3xl text-ink">This matchup is waiting on earlier picks.</p>
+      <div className="apple-card rounded-[28px] p-8 text-center">
+        <p className="text-[22px] font-semibold tracking-[-0.03em] text-ink">
+          This matchup is waiting on earlier picks.
+        </p>
       </div>
     )
   }
 
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-2 md:gap-4">
-      <div className="flex items-end justify-between gap-3">
+      <div className="flex items-end justify-between gap-3 px-0.5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-terra">
-            {progress.roundName} · Match {progress.matchNumber} of {progress.matchCount}
+          <p className="text-[13px] font-medium text-tertiary">
+            {progress.roundName} · {progress.matchNumber} of {progress.matchCount}
           </p>
-          <h2 className="font-display text-2xl leading-none text-ink sm:text-4xl">Pick the plate</h2>
+          <h2 className="mt-0.5 text-[22px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
+            Which would Ginkle rather eat?
+          </h2>
         </div>
-        <p className="text-xs font-medium tracking-wide text-sage">
+        <p className="pb-0.5 text-[13px] font-medium text-tertiary">
           {progress.completed} / 31
         </p>
       </div>
 
-      <div className="h-1 overflow-hidden rounded-full bg-paper-2">
+      <div className="h-1 overflow-hidden rounded-full bg-fill">
         <div
-          className="h-full rounded-full bg-terra transition-all"
+          className="h-full rounded-full bg-blue transition-all duration-300"
           style={{ width: `${(progress.completed / 31) * 100}%` }}
         />
       </div>
@@ -59,7 +63,7 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
           onPick={() => onPick(left.id)}
         />
         <div className="flex items-center justify-center">
-          <span className="rounded-full bg-[#fffdfb] px-3 py-1 text-xs font-semibold tracking-[0.22em] text-ink shadow-sm ring-1 ring-black/5">
+          <span className="rounded-full bg-white px-3 py-1 text-[12px] font-semibold tracking-[0.08em] text-tertiary shadow-sm ring-1 ring-black/6">
             VS
           </span>
         </div>

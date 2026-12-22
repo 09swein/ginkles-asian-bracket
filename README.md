@@ -1,8 +1,8 @@
 # Ginkles Asian Bracket
 
-A mobile-friendly 32-cuisine tournament for choosing where a group of friends should eat Asian food in Toronto.
+A calm, mobile-friendly way to help choose the right food for Ginkle to eat.
 
-Play head-to-head matchups, watch the championship bracket fill in, then export a shareable PNG for the group chat.
+Play head-to-head matchups across 32 Asian cuisines, watch the championship bracket fill in, then export a shareable PNG.
 
 ## Run locally
 

@@ -14,12 +14,11 @@ import {
 
 const STORAGE_KEY = 'ginkles-asian-bracket-v1'
 
-export type ViewId = 'vote' | 'bracket' | 'result'
+export type ViewId = 'overview' | 'vote' | 'bracket' | 'result'
 
 interface StoredState {
   picks: Picks
   history: Picks[]
-  name: string
   currentMatchId: string | null
 }
 
@@ -27,7 +26,7 @@ function loadState(): StoredState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) {
-      return { picks: {}, history: [], name: '', currentMatchId: firstOpenMatch({})?.id ?? null }
+      return { picks: {}, history: [], currentMatchId: firstOpenMatch({})?.id ?? null }
     }
     const parsed = JSON.parse(raw) as Partial<StoredState>
     const picks = sanitizePicks(parsed.picks ?? {})
@@ -41,11 +40,10 @@ function loadState(): StoredState {
     return {
       picks,
       history,
-      name: typeof parsed.name === 'string' ? parsed.name : '',
       currentMatchId: current,
     }
   } catch {
-    return { picks: {}, history: [], name: '', currentMatchId: firstOpenMatch({})?.id ?? null }
+    return { picks: {}, history: [], currentMatchId: firstOpenMatch({})?.id ?? null }
   }
 }
 
@@ -53,16 +51,13 @@ export function useTournament() {
   const initial = useMemo(() => loadState(), [])
   const [picks, setPicks] = useState<Picks>(initial.picks)
   const [history, setHistory] = useState<Picks[]>(initial.history)
-  const [name, setName] = useState(initial.name)
   const [currentMatchId, setCurrentMatchId] = useState<string | null>(initial.currentMatchId)
-  const [view, setView] = useState<ViewId>(() =>
-    isComplete(initial.picks) ? 'result' : 'vote',
-  )
+  const [view, setView] = useState<ViewId>('overview')
 
   useEffect(() => {
-    const payload: StoredState = { picks, history, name, currentMatchId }
+    const payload: StoredState = { picks, history, currentMatchId }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload))
-  }, [picks, history, name, currentMatchId])
+  }, [picks, history, currentMatchId])
 
   const currentMatch = currentMatchId ? MATCH_BY_ID[currentMatchId] : null
   const complete = isComplete(picks)
@@ -104,13 +99,21 @@ export function useTournament() {
     setHistory((prev) => [...prev, picks])
     setPicks({})
     setCurrentMatchId(firstOpenMatch({})?.id ?? null)
+    setView('overview')
+  }
+
+  const startVoting = () => {
+    if (isComplete(picks)) {
+      setView('result')
+      return
+    }
+    const open = firstOpenMatch(picks)
+    setCurrentMatchId(open?.id ?? currentMatchId)
     setView('vote')
   }
 
   return {
     picks,
-    name,
-    setName,
     view,
     setView,
     currentMatch,
@@ -122,5 +125,6 @@ export function useTournament() {
     undo,
     jumpToMatch,
     reset,
+    startVoting,
   }
 }
