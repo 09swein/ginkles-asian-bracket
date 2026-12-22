@@ -2,15 +2,20 @@
 
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
-  --color-canvas: #f5f5f7;
-  --color-surface: #ffffff;
-  --color-ink: #1d1d1f;
-  --color-secondary: #6e6e73;
-  --color-tertiary: #86868b;
-  --color-blue: #0071e3;
-  --color-blue-press: #0077ed;
-  --color-hairline: rgba(0, 0, 0, 0.08);
-  --color-fill: #e8e8ed;
+  --color-canvas: #0b0718;
+  --color-canvas-2: #130d26;
+  --color-surface: #16102c;
+  --color-ink: #f6f1ff;
+  --color-secondary: #c9b8e8;
+  --color-tertiary: #9a88c4;
+  --color-blue: #00f0ff;
+  --color-blue-press: #5cf6ff;
+  --color-cyan: #00f0ff;
+  --color-magenta: #ff2e93;
+  --color-violet: #9d4edd;
+  --color-gold: #ffd166;
+  --color-hairline: rgba(0, 240, 255, 0.18);
+  --color-fill: rgba(157, 78, 221, 0.22);
 }
 
 html,
@@ -20,14 +25,18 @@ body,
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  background: var(--color-canvas);
+  background:
+    radial-gradient(920px 480px at 6% -10%, rgba(255, 46, 147, 0.22), transparent 56%),
+    radial-gradient(780px 420px at 100% -4%, rgba(0, 240, 255, 0.16), transparent 52%),
+    radial-gradient(720px 520px at 50% 112%, rgba(157, 78, 221, 0.2), transparent 58%),
+    #0b0718;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   letter-spacing: -0.01em;
@@ -43,16 +52,22 @@ button {
 }
 
 .apple-card {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+  background: rgba(19, 13, 38, 0.78);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  box-shadow:
+    0 0 0 1px rgba(255, 46, 147, 0.08),
+    0 16px 40px rgba(0, 0, 0, 0.38),
+    0 0 28px rgba(157, 78, 221, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .apple-glass {
-  background: rgba(245, 245, 247, 0.72);
+  background: rgba(11, 7, 24, 0.72);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 }
 
 .apple-btn {
@@ -63,8 +78,18 @@ button {
   transform: scale(0.98);
 }
 
+.neon-cta {
+  background: #00f0ff;
+  color: #0b0718;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.38);
+}
+
+.neon-cta:hover:not(:disabled) {
+  background: #5cf6ff;
+}
+
 .dish-photo {
-  filter: none;
+  filter: contrast(1.06) saturate(1.12) brightness(1.04);
 }
 
 .safe-bottom {
@@ -73,4 +98,95 @@ button {
 
 .safe-top {
   padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.round-overlay {
+  animation: round-fade-in 220ms ease-out both;
+}
+
+.round-card {
+  animation: round-pop-in 420ms cubic-bezier(0.16, 1.2, 0.3, 1) both;
+}
+
+.round-ring {
+  animation: round-ring-pulse 1.1s ease-out both;
+}
+
+.round-burst {
+  animation: round-burst-spin 2.4s linear both;
+}
+
+.round-progress-fill {
+  animation: round-progress-grow 900ms 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.round-confetti span {
+  animation: round-confetti-fall 1.8s ease-out both;
+}
+
+@keyframes round-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes round-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes round-ring-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes round-burst-spin {
+  from { transform: rotate(0deg) scale(0.7); opacity: 0.85; }
+  to { transform: rotate(48deg) scale(1.08); opacity: 0.2; }
+}
+
+@keyframes round-progress-grow {
+  from { transform: scaleX(0.18); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes round-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) rotate(0deg) scale(0.5);
+  }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% {
+    opacity: 0.15;
+    transform: translate3d(var(--dx), 140px, 0) rotate(var(--rot)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round-overlay,
+  .round-card,
+  .round-ring,
+  .round-burst,
+  .round-progress-fill,
+  .round-confetti span {
+    animation: none !important;
+  }
+
+  .round-ring,
+  .round-burst,
+  .round-confetti {
+    display: none;
+  }
 }

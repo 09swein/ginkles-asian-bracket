@@ -35,7 +35,7 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-2 md:gap-4">
       <div className="px-0.5">
-        <p className="text-[13px] font-medium text-tertiary">
+        <p className="text-[13px] font-medium text-cyan">
           {progress.roundName} · {progress.matchNumber} of {progress.matchCount}
         </p>
         <h2 className="mt-0.5 text-[22px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
@@ -45,7 +45,7 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
 
       <div className="h-1 overflow-hidden rounded-full bg-fill">
         <div
-          className="h-full rounded-full bg-blue transition-all duration-300"
+          className="h-full rounded-full bg-gradient-to-r from-cyan via-violet to-magenta transition-all duration-300"
           style={{ width: `${(progress.completed / 31) * 100}%` }}
         />
       </div>
@@ -58,7 +58,7 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
           onPick={() => onPick(left.id)}
         />
         <div className="flex items-center justify-center">
-          <span className="rounded-full bg-white px-3 py-1 text-[12px] font-semibold tracking-[0.08em] text-tertiary shadow-sm ring-1 ring-black/6">
+          <span className="rounded-full bg-[#130d26] px-3 py-1 text-[12px] font-semibold tracking-[0.14em] text-magenta shadow-[0_0_16px_rgba(255,46,147,0.45)] ring-1 ring-magenta/50">
             VS
           </span>
         </div>

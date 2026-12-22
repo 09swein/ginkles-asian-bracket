@@ -99,7 +99,7 @@ export function ChampionResult({
             className="dish-photo h-64 w-full object-cover sm:h-[26rem]"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent px-5 pb-5 pt-16 text-white">
-            <p className="text-[13px] font-medium text-white/80">Ginkle’s winning dish</p>
+            <p className="text-[13px] font-medium text-gold [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">Ginkle’s winning dish</p>
             <h2 className="mt-1 text-[34px] font-semibold leading-none tracking-[-0.03em] sm:text-[48px]">
               {champion.dish}
             </h2>
@@ -118,7 +118,7 @@ export function ChampionResult({
           type="button"
           onClick={copyImage}
           disabled={!blob}
-          className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-blue px-4 text-[15px] font-medium text-white disabled:opacity-45"
+          className="apple-btn neon-cta inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold disabled:opacity-45"
         >
           <Copy size={16} />
           Copy Image
@@ -127,7 +127,7 @@ export function ChampionResult({
           type="button"
           onClick={saveImage}
           disabled={!blob}
-          className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[15px] font-medium text-white disabled:opacity-45"
+          className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-magenta px-4 text-[15px] font-semibold text-white shadow-[0_0_16px_rgba(255,46,147,0.35)] disabled:opacity-45"
         >
           <Download size={16} />
           Save PNG
@@ -137,7 +137,7 @@ export function ChampionResult({
             type="button"
             onClick={shareImage}
             disabled={!blob}
-            className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[15px] font-medium text-ink ring-1 ring-black/8 disabled:opacity-45"
+            className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-white/8 px-4 text-[15px] font-medium text-ink ring-1 ring-cyan/25 disabled:opacity-45"
           >
             <Share2 size={16} />
             Share Image
@@ -146,7 +146,7 @@ export function ChampionResult({
         <button
           type="button"
           onClick={onReviewBracket}
-          className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[15px] font-medium text-ink ring-1 ring-black/8"
+          className="apple-btn inline-flex h-11 items-center gap-2 rounded-full bg-white/8 px-4 text-[15px] font-medium text-ink ring-1 ring-cyan/25"
         >
           Review bracket
         </button>
@@ -158,7 +158,7 @@ export function ChampionResult({
           {status}
         </p>
       ) : null}
-      {error ? <p className="text-[15px] text-[#d70015]">{error}</p> : null}
+      {error ? <p className="text-[15px] text-magenta">{error}</p> : null}
 
       <div className="apple-card overflow-hidden rounded-[24px] p-3">
         <p className="mb-2 px-1 text-[13px] text-secondary">

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   MATCH_BY_ID,
   applyPick,
@@ -7,10 +7,12 @@ import {
   firstOpenMatch,
   isComplete,
   isMatchReady,
+  newlyCompletedRound,
   nextOpenMatch,
   sanitizePicks,
   type Picks,
 } from '../lib/bracket'
+import { milestoneForRound, type RoundMilestone } from '../lib/milestones'
 
 const STORAGE_KEY = 'ginkles-asian-bracket-v1'
 
@@ -53,6 +55,7 @@ export function useTournament() {
   const [history, setHistory] = useState<Picks[]>(initial.history)
   const [currentMatchId, setCurrentMatchId] = useState<string | null>(initial.currentMatchId)
   const [view, setView] = useState<ViewId>('overview')
+  const [celebration, setCelebration] = useState<RoundMilestone | null>(null)
 
   useEffect(() => {
     const payload: StoredState = { picks, history, currentMatchId }
@@ -64,10 +67,14 @@ export function useTournament() {
   const champion = championOf(picks)
 
   const pickWinner = (winnerId: string) => {
-    if (!currentMatch || !isMatchReady(currentMatch, picks)) return
+    if (celebration || !currentMatch || !isMatchReady(currentMatch, picks)) return
     const next = applyPick(picks, currentMatch.id, winnerId)
+    const finishedRound = newlyCompletedRound(picks, next)
     setHistory((prev) => [...prev, picks])
     setPicks(next)
+    if (finishedRound) {
+      setCelebration(milestoneForRound(finishedRound))
+    }
     if (isComplete(next)) {
       setCurrentMatchId('champ')
       setView('result')
@@ -81,6 +88,7 @@ export function useTournament() {
   const undo = () => {
     if (history.length === 0) return
     const previous = history[history.length - 1]
+    setCelebration(null)
     setHistory(history.slice(0, -1))
     setPicks(previous)
     const open = firstOpenMatch(previous)
@@ -96,11 +104,16 @@ export function useTournament() {
   }
 
   const reset = () => {
+    setCelebration(null)
     setHistory((prev) => [...prev, picks])
     setPicks({})
     setCurrentMatchId(firstOpenMatch({})?.id ?? null)
     setView('overview')
   }
+
+  const dismissCelebration = useCallback(() => {
+    setCelebration(null)
+  }, [])
 
   const startVoting = () => {
     if (isComplete(picks)) {
@@ -121,10 +134,12 @@ export function useTournament() {
     champion,
     completed: completedCount(picks),
     canUndo: history.length > 0,
+    celebration,
     pickWinner,
     undo,
     jumpToMatch,
     reset,
     startVoting,
+    dismissCelebration,
   }
 }
