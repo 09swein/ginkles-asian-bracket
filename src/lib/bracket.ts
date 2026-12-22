@@ -61,7 +61,9 @@ function buildMatches(): MatchDef[] {
         sources: [seedSource(region.id, a), seedSource(region.id, b)],
       })
     })
+  }
 
+  for (const region of REGIONS) {
     matches.push({
       id: `s16-${region.id}-0`,
       round: 's16',
@@ -82,6 +84,9 @@ function buildMatches(): MatchDef[] {
         winnerSource(`r32-${region.id}-3`),
       ],
     })
+  }
+
+  for (const region of REGIONS) {
     matches.push({
       id: `e8-${region.id}`,
       round: 'e8',
@@ -224,6 +229,23 @@ export function winningPathIds(picks: Picks): Set<string> {
 
   visit('champ')
   return path
+}
+
+export function isRoundComplete(picks: Picks, round: RoundId): boolean {
+  return matchesForRound(round).every((match) => Boolean(matchWinner(match, picks)))
+}
+
+export function newlyCompletedRound(
+  previous: Picks,
+  next: Picks,
+): Exclude<RoundId, 'champ'> | null {
+  for (const round of ROUND_ORDER) {
+    if (round === 'champ') continue
+    if (!isRoundComplete(previous, round) && isRoundComplete(next, round)) {
+      return round
+    }
+  }
+  return null
 }
 
 export function roundProgress(picks: Picks, match: MatchDef): {

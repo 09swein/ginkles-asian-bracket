@@ -7,11 +7,12 @@ import {
   firstOpenMatch,
   isComplete,
   isMatchReady,
+  newlyCompletedRound,
   nextOpenMatch,
   sanitizePicks,
   type Picks,
 } from '../lib/bracket'
-import { milestoneForCount, type RoundMilestone } from '../lib/milestones'
+import { milestoneForRound, type RoundMilestone } from '../lib/milestones'
 
 const STORAGE_KEY = 'ginkles-asian-bracket-v1'
 
@@ -68,12 +69,11 @@ export function useTournament() {
   const pickWinner = (winnerId: string) => {
     if (celebration || !currentMatch || !isMatchReady(currentMatch, picks)) return
     const next = applyPick(picks, currentMatch.id, winnerId)
-    const previousCount = completedCount(picks)
-    const nextCount = completedCount(next)
+    const finishedRound = newlyCompletedRound(picks, next)
     setHistory((prev) => [...prev, picks])
     setPicks(next)
-    if (nextCount > previousCount) {
-      setCelebration(milestoneForCount(nextCount))
+    if (finishedRound) {
+      setCelebration(milestoneForRound(finishedRound))
     }
     if (isComplete(next)) {
       setCurrentMatchId('champ')

@@ -45,3 +45,10 @@ export const ROUND_MILESTONES: Record<number, RoundMilestone> = {
 export function milestoneForCount(completed: number): RoundMilestone | null {
   return ROUND_MILESTONES[completed] ?? null
 }
+
+export function milestoneForRound(round: 'r32' | 's16' | 'e8' | 'f4'): RoundMilestone {
+  if (round === 'r32') return ROUND_MILESTONES[16]!
+  if (round === 's16') return ROUND_MILESTONES[24]!
+  if (round === 'e8') return ROUND_MILESTONES[28]!
+  return ROUND_MILESTONES[30]!
+}

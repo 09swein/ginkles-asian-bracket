@@ -99,7 +99,7 @@ export function ChampionResult({
             className="dish-photo h-64 w-full object-cover sm:h-[26rem]"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent px-5 pb-5 pt-16 text-white">
-            <p className="text-[13px] font-medium text-gold">Ginkle’s winning dish</p>
+            <p className="text-[13px] font-medium text-gold [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">Ginkle’s winning dish</p>
             <h2 className="mt-1 text-[34px] font-semibold leading-none tracking-[-0.03em] sm:text-[48px]">
               {champion.dish}
             </h2>

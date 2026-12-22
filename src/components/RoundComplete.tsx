@@ -34,18 +34,22 @@ const ACCENT: Record<RoundMilestone['accent'], { ring: string; text: string; glo
 }
 
 const CONFETTI = [
-  { left: '8%', delay: '0ms', dx: '-18px', rot: '42deg', color: '#00F0FF' },
-  { left: '18%', delay: '80ms', dx: '14px', rot: '-28deg', color: '#FF2E93' },
-  { left: '28%', delay: '40ms', dx: '-10px', rot: '64deg', color: '#FFD166' },
-  { left: '38%', delay: '120ms', dx: '20px', rot: '-50deg', color: '#9D4EDD' },
-  { left: '50%', delay: '20ms', dx: '-6px', rot: '36deg', color: '#00F0FF' },
-  { left: '60%', delay: '100ms', dx: '16px', rot: '-44deg', color: '#FF2E93' },
-  { left: '70%', delay: '60ms', dx: '-14px', rot: '58deg', color: '#FFD166' },
-  { left: '80%', delay: '140ms', dx: '12px', rot: '-32deg', color: '#9D4EDD' },
-  { left: '90%', delay: '30ms', dx: '-20px', rot: '48deg', color: '#00F0FF' },
-  { left: '14%', delay: '160ms', dx: '8px', rot: '-70deg', color: '#FFD166' },
-  { left: '44%', delay: '180ms', dx: '-16px', rot: '24deg', color: '#FF2E93' },
-  { left: '74%', delay: '150ms', dx: '18px', rot: '-18deg', color: '#00F0FF' },
+  { left: '6%', delay: '0ms', dx: '-22px', rot: '42deg', color: '#00F0FF' },
+  { left: '14%', delay: '80ms', dx: '18px', rot: '-28deg', color: '#FF2E93' },
+  { left: '22%', delay: '40ms', dx: '-14px', rot: '64deg', color: '#FFD166' },
+  { left: '30%', delay: '120ms', dx: '24px', rot: '-50deg', color: '#9D4EDD' },
+  { left: '38%', delay: '20ms', dx: '-10px', rot: '36deg', color: '#00F0FF' },
+  { left: '46%', delay: '100ms', dx: '20px', rot: '-44deg', color: '#FF2E93' },
+  { left: '54%', delay: '60ms', dx: '-18px', rot: '58deg', color: '#FFD166' },
+  { left: '62%', delay: '140ms', dx: '16px', rot: '-32deg', color: '#9D4EDD' },
+  { left: '70%', delay: '30ms', dx: '-24px', rot: '48deg', color: '#00F0FF' },
+  { left: '78%', delay: '160ms', dx: '12px', rot: '-70deg', color: '#FFD166' },
+  { left: '86%', delay: '180ms', dx: '-20px', rot: '24deg', color: '#FF2E93' },
+  { left: '94%', delay: '150ms', dx: '22px', rot: '-18deg', color: '#00F0FF' },
+  { left: '10%', delay: '90ms', dx: '10px', rot: '80deg', color: '#FF2E93' },
+  { left: '50%', delay: '50ms', dx: '-8px', rot: '-60deg', color: '#FFD166' },
+  { left: '74%', delay: '110ms', dx: '14px', rot: '30deg', color: '#9D4EDD' },
+  { left: '90%', delay: '70ms', dx: '-16px', rot: '-40deg', color: '#00F0FF' },
 ]
 
 export function RoundComplete({ milestone, onDismiss }: RoundCompleteProps) {
@@ -83,7 +87,7 @@ export function RoundComplete({ milestone, onDismiss }: RoundCompleteProps) {
         {CONFETTI.map((piece, index) => (
           <span
             key={`${piece.left}-${index}`}
-            className="absolute top-[28%] h-2.5 w-1.5 rounded-sm"
+            className="absolute top-[18%] h-3.5 w-2 rounded-sm shadow-[0_0_8px_currentColor]"
             style={{
               left: piece.left,
               background: piece.color,
