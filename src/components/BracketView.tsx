@@ -26,25 +26,25 @@ function TeamLine({
 }) {
   return (
     <div
-      className={`flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm ${
+      className={`flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-[14px] ${
         path
-          ? 'bg-[#f6ead0] text-ink'
+          ? 'bg-[#e8f1fc] text-ink'
           : won
-            ? 'bg-[#e7efe6] text-ink'
-            : 'bg-[#faf7f3] text-ink/80'
+            ? 'bg-[#f2f2f7] text-ink'
+            : 'bg-canvas text-ink/80'
       }`}
     >
       <span className="min-w-0 flex-1 leading-tight">
         {cuisine ? (
           <>
-            <span className="mr-1 text-xs font-semibold text-sage">{cuisine.regionSeed}</span>
+            <span className="mr-1.5 text-[12px] font-medium text-tertiary">{cuisine.regionSeed}</span>
             {cuisine.shortName}
           </>
         ) : (
-          <span className="text-ink/35">TBD</span>
+          <span className="text-tertiary">TBD</span>
         )}
       </span>
-      {won ? <span className="text-[11px] font-semibold tracking-wide text-terra">W</span> : null}
+      {won ? <span className="text-[11px] font-semibold text-blue">W</span> : null}
     </div>
   )
 }
@@ -71,20 +71,20 @@ function MatchCard({
       type="button"
       disabled={!ready}
       onClick={() => onJump(match.id)}
-      className={`w-full rounded-2xl border p-2 text-left transition ${
+      className={`w-full rounded-2xl border p-2 text-left transition duration-200 ${
         current
-          ? 'border-terra bg-[#fff8f4] shadow-sm'
+          ? 'border-blue bg-white shadow-sm'
           : path
-            ? 'border-gold bg-[#fffdf8]'
-            : 'border-black/5 bg-white'
-      } ${ready ? 'hover:border-ink/20' : 'cursor-default opacity-80'}`}
+            ? 'border-[#b7d4f5] bg-white'
+            : 'border-black/6 bg-white'
+      } ${ready ? 'hover:border-black/15' : 'cursor-default opacity-80'}`}
     >
-      <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-sage">
+      <p className="mb-1 text-[11px] font-medium text-tertiary">
         {match.round === 'champ' ? 'Championship' : match.round === 'f4' ? 'Final Four' : match.round.toUpperCase()}
       </p>
       <div className="space-y-1">
-        <TeamLine cuisine={a} won={winner?.id === a?.id} path={path && winner?.id === a?.id} />
-        <TeamLine cuisine={b} won={winner?.id === b?.id} path={path && winner?.id === b?.id} />
+        <TeamLine cuisine={a} won={Boolean(winner && a && winner.id === a.id)} path={Boolean(path && winner && a && winner.id === a.id)} />
+        <TeamLine cuisine={b} won={Boolean(winner && b && winner.id === b.id)} path={Boolean(path && winner && b && winner.id === b.id)} />
       </div>
     </button>
   )
@@ -109,14 +109,14 @@ function RegionBracket({
   const e8 = MATCH_BY_ID[`e8-${regionId}`]
 
   return (
-    <section className="editorial-card rounded-[1.5rem] p-4">
+    <section className="apple-card rounded-[24px] p-4">
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <h3 className="font-display text-3xl text-ink">{region.name}</h3>
-        <p className="text-xs text-ink/50">{region.blurb}</p>
+        <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-ink">{region.name}</h3>
+        <p className="text-[13px] text-tertiary">{region.blurb}</p>
       </div>
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sage">Round of 32</p>
+          <p className="text-[12px] font-medium text-tertiary">Round of 32</p>
           {r32.map((match) => (
             <MatchCard
               key={match.id}
@@ -129,7 +129,7 @@ function RegionBracket({
           ))}
         </div>
         <div className="space-y-2 lg:pt-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sage">Sweet 16</p>
+          <p className="text-[12px] font-medium text-tertiary">Sweet 16</p>
           {s16.map((match) => (
             <MatchCard
               key={match.id}
@@ -142,7 +142,7 @@ function RegionBracket({
           ))}
         </div>
         <div className="space-y-2 lg:pt-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sage">Elite 8</p>
+          <p className="text-[12px] font-medium text-tertiary">Elite 8</p>
           <MatchCard
             match={e8}
             picks={picks}
@@ -162,9 +162,9 @@ export function BracketView({ picks, currentMatchId, onJump }: BracketViewProps)
   return (
     <section className="space-y-4">
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-terra">Championship bracket</p>
-        <h2 className="font-display text-4xl text-ink">The whole table</h2>
-        <p className="mt-1 text-sm text-ink/65">
+        <p className="text-[13px] font-medium text-blue">Championship bracket</p>
+        <h2 className="mt-1 text-[32px] font-semibold tracking-[-0.03em] text-ink">The full bracket</h2>
+        <p className="mt-1 text-[15px] text-secondary">
           Tap any ready matchup to jump there or change a pick.
         </p>
       </div>

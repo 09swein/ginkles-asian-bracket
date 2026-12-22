@@ -2,11 +2,13 @@ import { RotateCcw, Undo2 } from 'lucide-react'
 import { BracketView } from './components/BracketView'
 import { ChampionResult } from './components/ChampionResult'
 import { MatchupVote } from './components/MatchupVote'
+import { OverviewTour } from './components/OverviewTour'
 import { useTournament } from './hooks/useTournament'
 
 export default function App() {
   const tournament = useTournament()
   const voting = tournament.view === 'vote' && Boolean(tournament.currentMatch)
+  const overview = tournament.view === 'overview'
 
   const confirmReset = () => {
     if (tournament.completed === 0 || window.confirm('Start a new bracket? Your current picks will be cleared.')) {
@@ -15,82 +17,89 @@ export default function App() {
   }
 
   return (
-    <div className={`relative mx-auto flex max-w-6xl flex-col px-3 sm:px-6 ${voting ? 'max-md:h-dvh max-md:overflow-hidden py-2 sm:py-4' : 'min-h-screen py-3 sm:py-5'}`}>
-      <header className="mb-2 shrink-0 sm:mb-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage">
-              Toronto · 32 Cuisines
-            </p>
-            <h1 className="font-display text-[1.7rem] leading-none text-ink sm:text-5xl">
-              Ginkles Asian Bracket
-            </h1>
-          </div>
-          <label className="w-36 shrink-0 sm:w-52">
-            <span className="sr-only">Your name</span>
-            <input
-              value={tournament.name}
-              onChange={(event) => tournament.setName(event.target.value)}
-              placeholder="Your name"
-              className="w-full rounded-full border border-black/8 bg-white/80 px-3 py-1.5 text-sm outline-none ring-terra/30 focus:ring-2 sm:px-4 sm:py-2"
-            />
-          </label>
-        </div>
-
-        <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:mt-3 sm:gap-2">
-          <button
-            type="button"
-            onClick={() => tournament.setView('vote')}
-            className={`rounded-full px-3 py-1.5 text-sm ${
-              tournament.view === 'vote' ? 'bg-ink text-white' : 'bg-white/80 text-ink'
-            }`}
-          >
-            Vote
-          </button>
-          <button
-            type="button"
-            onClick={() => tournament.setView('bracket')}
-            className={`rounded-full px-3 py-1.5 text-sm ${
-              tournament.view === 'bracket' ? 'bg-ink text-white' : 'bg-white/80 text-ink'
-            }`}
-          >
-            Bracket
-          </button>
-          {tournament.complete ? (
+    <div className={`relative mx-auto flex max-w-6xl flex-col ${voting ? 'max-md:h-dvh max-md:overflow-hidden' : 'min-h-screen'}`}>
+      {overview ? null : (
+        <header className="apple-glass safe-top sticky top-0 z-20 shrink-0 px-3 pb-2 sm:px-6 sm:pb-3">
+          <div className="flex items-center justify-between gap-3 pt-2">
             <button
               type="button"
-              onClick={() => tournament.setView('result')}
-              className={`rounded-full px-3 py-1.5 text-sm ${
-                tournament.view === 'result' ? 'bg-ink text-white' : 'bg-white/80 text-ink'
-              }`}
+              onClick={() => tournament.setView('overview')}
+              className="apple-btn min-w-0 text-left"
             >
-              Champion
+              <p className="text-[12px] font-medium text-tertiary">Ginkle’s dinner</p>
+              <h1 className="truncate text-[17px] font-semibold tracking-[-0.02em] text-ink sm:text-[20px]">
+                Asian Bracket
+              </h1>
             </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={tournament.undo}
-            disabled={!tournament.canUndo}
-            className="inline-flex items-center gap-1 rounded-full bg-white/80 px-3 py-1.5 text-sm text-ink disabled:opacity-40"
-          >
-            <Undo2 size={15} />
-            Undo
-          </button>
-          <button
-            type="button"
-            onClick={confirmReset}
-            className="inline-flex items-center gap-1 rounded-full bg-white/80 px-3 py-1.5 text-sm text-ink"
-          >
-            <RotateCcw size={15} />
-            Reset
-          </button>
-          <span className="ml-auto text-xs font-medium tracking-wide text-sage">
-            {tournament.completed} / 31
-          </span>
-        </div>
-      </header>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={tournament.undo}
+                disabled={!tournament.canUndo}
+                className="apple-btn inline-flex h-9 items-center gap-1 rounded-full bg-white/80 px-3 text-[13px] font-medium text-ink ring-1 ring-black/6 disabled:opacity-35"
+              >
+                <Undo2 size={14} />
+                Undo
+              </button>
+              <button
+                type="button"
+                onClick={confirmReset}
+                className="apple-btn inline-flex h-9 items-center gap-1 rounded-full bg-white/80 px-3 text-[13px] font-medium text-ink ring-1 ring-black/6"
+              >
+                <RotateCcw size={14} />
+                Reset
+              </button>
+            </div>
+          </div>
 
-      <main className={voting ? 'flex min-h-0 flex-1 flex-col md:block' : ''}>
+          <div className="mt-2 flex items-center gap-1.5">
+            <div className="inline-flex rounded-full bg-fill p-0.5">
+              <button
+                type="button"
+                onClick={() => tournament.setView(tournament.complete && !tournament.currentMatch ? 'result' : 'vote')}
+                className={`apple-btn rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
+                  tournament.view === 'vote' ? 'bg-white text-ink shadow-sm' : 'text-secondary'
+                }`}
+              >
+                Vote
+              </button>
+              <button
+                type="button"
+                onClick={() => tournament.setView('bracket')}
+                className={`apple-btn rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
+                  tournament.view === 'bracket' ? 'bg-white text-ink shadow-sm' : 'text-secondary'
+                }`}
+              >
+                Bracket
+              </button>
+              {tournament.complete ? (
+                <button
+                  type="button"
+                  onClick={() => tournament.setView('result')}
+                  className={`apple-btn rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
+                    tournament.view === 'result' ? 'bg-white text-ink shadow-sm' : 'text-secondary'
+                  }`}
+                >
+                  Champion
+                </button>
+              ) : null}
+            </div>
+            <span className="ml-auto text-[13px] font-medium text-tertiary">
+              {tournament.completed} / 31
+            </span>
+          </div>
+        </header>
+      )}
+
+      <main className={`px-3 sm:px-6 ${voting ? 'flex min-h-0 flex-1 flex-col py-2 sm:py-4' : 'flex-1 py-3 sm:py-5'} ${overview ? 'safe-top safe-bottom flex items-center' : ''}`}>
+        {overview ? (
+          <OverviewTour
+            completed={tournament.completed}
+            complete={tournament.complete}
+            onStart={tournament.startVoting}
+          />
+        ) : null}
+
         {tournament.view === 'vote' && tournament.currentMatch ? (
           <MatchupVote
             match={tournament.currentMatch}
@@ -100,11 +109,11 @@ export default function App() {
         ) : null}
 
         {tournament.view === 'vote' && !tournament.currentMatch && tournament.complete ? (
-          <div className="editorial-card rounded-3xl p-8 text-center">
-            <p className="font-display text-3xl text-ink">The bracket is complete.</p>
+          <div className="apple-card rounded-[28px] p-8 text-center">
+            <p className="text-[28px] font-semibold tracking-[-0.03em] text-ink">The bracket is complete.</p>
             <button
               type="button"
-              className="mt-4 rounded-full bg-ink px-4 py-2 text-white"
+              className="apple-btn mt-4 h-12 rounded-full bg-blue px-5 text-[17px] font-medium text-white"
               onClick={() => tournament.setView('result')}
             >
               See the champion
@@ -124,15 +133,13 @@ export default function App() {
           <ChampionResult
             champion={tournament.champion}
             picks={tournament.picks}
-            name={tournament.name}
-            onNameChange={tournament.setName}
             onReviewBracket={() => tournament.setView('bracket')}
           />
         ) : null}
       </main>
 
-      {voting ? null : (
-        <footer className="mt-8 text-center text-xs text-ink/45">
+      {voting || overview ? null : (
+        <footer className="safe-bottom mt-8 px-3 pb-4 text-center text-[12px] text-tertiary sm:px-6">
           Dish photos from Wikimedia Commons, Unsplash, and Pexels.
         </footer>
       )}

@@ -10,8 +10,20 @@ import {
 } from './bracket'
 
 const WIDTH = 2400
-const HEIGHT = 1680
+const HEIGHT = 1500
 const SCALE = 2
+const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif'
+const SLOT_W = 232
+const SLOT_H = 38
+const GAP_Y = 12
+const COL_GAP = 18
+const LEFT_X = 32
+const REGION_W = SLOT_W * 4 + COL_GAP * 3
+const RIGHT_X = WIDTH - LEFT_X - REGION_W
+const EAST_Y = 490
+const NORTH_Y = 960
+const CENTER_W = 332
+const CENTER_X = LEFT_X + REGION_W + 16
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -77,38 +89,38 @@ function drawTeamSlot(
   options: { winner?: boolean; championPath?: boolean; align?: 'left' | 'right' },
 ) {
   ctx.save()
-  roundRect(ctx, x, y, w, h, 8)
-  ctx.fillStyle = options.championPath ? '#f6ead0' : options.winner ? '#e7efe6' : '#fffdfb'
+  roundRect(ctx, x, y, w, h, 10)
+  ctx.fillStyle = options.championPath ? '#e8f1fc' : options.winner ? '#f2f2f7' : '#ffffff'
   ctx.fill()
-  ctx.lineWidth = options.championPath ? 3 : 1.5
-  ctx.strokeStyle = options.championPath ? '#c4a46a' : '#e4d9cc'
+  ctx.lineWidth = options.championPath ? 2.5 : 1.25
+  ctx.strokeStyle = options.championPath ? '#0071e3' : 'rgba(0,0,0,0.08)'
   ctx.stroke()
 
   const pad = 10
   const seed = cuisine ? String(cuisine.regionSeed) : '·'
-  ctx.font = '600 16px "DM Sans", sans-serif'
-  ctx.fillStyle = '#7d8b78'
+  ctx.font = `500 16px ${FONT}`
+  ctx.fillStyle = '#86868b'
   const seedWidth = 22
   if (options.align === 'right') {
     ctx.textAlign = 'right'
     ctx.fillText(seed, x + w - pad, y + h / 2 + 5)
-    ctx.font = '600 18px "DM Sans", sans-serif'
-    ctx.fillStyle = cuisine ? '#2c2723' : '#9a9386'
+    ctx.font = `600 16px ${FONT}`
+    ctx.fillStyle = cuisine ? '#1d1d1f' : '#86868b'
     ctx.textAlign = 'right'
     ctx.fillText(
       fitText(ctx, cuisine?.shortName ?? 'TBD', w - pad * 2 - seedWidth),
       x + w - pad - seedWidth,
-      y + h / 2 + 6,
+      y + h / 2 + 5,
     )
   } else {
     ctx.textAlign = 'left'
     ctx.fillText(seed, x + pad, y + h / 2 + 5)
-    ctx.font = '600 18px "DM Sans", sans-serif'
-    ctx.fillStyle = cuisine ? '#2c2723' : '#9a9386'
+    ctx.font = `600 16px ${FONT}`
+    ctx.fillStyle = cuisine ? '#1d1d1f' : '#86868b'
     ctx.fillText(
       fitText(ctx, cuisine?.shortName ?? 'TBD', w - pad * 2 - seedWidth),
       x + pad + seedWidth,
-      y + h / 2 + 6,
+      y + h / 2 + 5,
     )
   }
   ctx.restore()
@@ -125,14 +137,14 @@ function drawRegion(
 ) {
   const region = REGIONS.find((item) => item.id === regionId)!
   const teams = regionTeams(regionId)
-  const slotW = 210
-  const slotH = 36
-  const gapY = 10
-  const colGap = 28
+  const slotW = SLOT_W
+  const slotH = SLOT_H
+  const gapY = GAP_Y
+  const colGap = COL_GAP
   const cols = direction === 'ltr' ? [0, 1, 2, 3] : [3, 2, 1, 0]
 
-  ctx.font = '600 22px "DM Sans", sans-serif'
-  ctx.fillStyle = '#2c2723'
+  ctx.font = `600 22px ${FONT}`
+  ctx.fillStyle = '#1d1d1f'
   ctx.textAlign = direction === 'ltr' ? 'left' : 'right'
   const titleX = direction === 'ltr' ? originX : originX + slotW * 4 + colGap * 3
   ctx.fillText(region.name.toUpperCase(), titleX, originY - 16)
@@ -144,7 +156,6 @@ function drawRegion(
 
   const colX = (col: number) => originX + cols[col] * (slotW + colGap)
 
-  // Round of 32 teams
   teams.forEach((team, index) => {
     const matchIndex = Math.floor(index / 2)
     const matchId = `r32-${regionId}-${matchIndex}`
@@ -179,7 +190,7 @@ function drawRegion(
       const botY = slotY(index * 2 + 1, span / 2) + slotH / 2
       const joinY = y + slotH / 2
       ctx.beginPath()
-      ctx.strokeStyle = path.has(matchId) ? '#c4a46a' : '#c5d0c2'
+      ctx.strokeStyle = path.has(matchId) ? '#0071e3' : '#d2d2d7'
       ctx.lineWidth = path.has(matchId) ? 3 : 2
       ctx.moveTo(fromX, topY)
       ctx.lineTo(midX, topY)
@@ -206,10 +217,7 @@ function drawRegion(
   drawAdvance([`e8-${regionId}`], 2, 3, 8)
 }
 
-export async function renderBracketPng(
-  picks: Picks,
-  playerName: string,
-): Promise<Blob> {
+export async function renderBracketPng(picks: Picks): Promise<Blob> {
   const champion = championOf(picks)
   if (!champion) {
     throw new Error('Bracket is not complete')
@@ -232,33 +240,25 @@ export async function renderBracketPng(
   if (!ctx) throw new Error('Canvas is unavailable')
   ctx.scale(SCALE, SCALE)
 
-  ctx.fillStyle = '#f7f3ee'
+  ctx.fillStyle = '#f5f5f7'
   ctx.fillRect(0, 0, WIDTH, HEIGHT)
 
-  ctx.fillStyle = '#7d8b78'
-  ctx.font = '600 20px "DM Sans", sans-serif'
+  ctx.fillStyle = '#0071e3'
+  ctx.font = `500 20px ${FONT}`
   ctx.textAlign = 'left'
-  ctx.fillText('TORONTO  ·  32 CUISINES', 52, 48)
-  ctx.fillStyle = '#2c2723'
-  ctx.font = '700 58px Fraunces, Georgia, serif'
+  ctx.fillText('GINKLE’S DINNER  ·  32 DISHES', 52, 48)
+  ctx.fillStyle = '#1d1d1f'
+  ctx.font = `600 56px ${FONT}`
   ctx.fillText('Ginkles Asian Bracket', 50, 108)
 
-  if (playerName.trim()) {
-    ctx.textAlign = 'right'
-    ctx.fillStyle = '#c4654a'
-    ctx.font = '600 26px "DM Sans", sans-serif'
-    ctx.fillText(playerName.trim(), WIDTH - 52, 78)
-  }
-
-  // Champion spotlight
   const spotX = 48
   const spotY = 132
   const spotW = WIDTH - 96
   const spotH = 280
   roundRect(ctx, spotX, spotY, spotW, spotH, 28)
-  ctx.fillStyle = '#fffdfb'
+  ctx.fillStyle = '#ffffff'
   ctx.fill()
-  ctx.strokeStyle = '#eadfce'
+  ctx.strokeStyle = 'rgba(0,0,0,0.06)'
   ctx.lineWidth = 2
   ctx.stroke()
 
@@ -269,52 +269,49 @@ export async function renderBracketPng(
   if (photo) drawCover(ctx, photo, spotX + 16, spotY + 16, 420, 248)
   ctx.restore()
 
-  ctx.fillStyle = '#c4654a'
-  ctx.font = '600 20px "DM Sans", sans-serif'
+  ctx.fillStyle = '#0071e3'
+  ctx.font = `500 20px ${FONT}`
   ctx.textAlign = 'left'
-  ctx.fillText('CHAMPION', spotX + 464, spotY + 78)
-  ctx.fillStyle = '#2c2723'
-  ctx.font = '700 54px Fraunces, Georgia, serif'
-  ctx.fillText(fitText(ctx, champion.name, 1100), spotX + 464, spotY + 142)
-  ctx.fillStyle = '#5c564f'
-  ctx.font = '500 28px "DM Sans", sans-serif'
-  ctx.fillText(champion.dish, spotX + 464, spotY + 188)
-  ctx.fillStyle = '#7d8b78'
-  ctx.font = '600 20px "DM Sans", sans-serif'
-  ctx.fillText(`Seed ${champion.seed}  ·  ${champion.regionSeed} seed in region`, spotX + 464, spotY + 228)
+  ctx.fillText('GINKLE’S WINNING DISH', spotX + 464, spotY + 78)
+  ctx.fillStyle = '#1d1d1f'
+  ctx.font = `600 52px ${FONT}`
+  ctx.fillText(fitText(ctx, champion.dish, 1100), spotX + 464, spotY + 142)
+  ctx.fillStyle = '#6e6e73'
+  ctx.font = `500 28px ${FONT}`
+  ctx.fillText(champion.name, spotX + 464, spotY + 188)
+  ctx.fillStyle = '#86868b'
+  ctx.font = `500 20px ${FONT}`
+  ctx.fillText('The dish that won all 31 matchups', spotX + 464, spotY + 228)
 
-  ctx.fillStyle = '#c4a46a'
+  ctx.fillStyle = '#0071e3'
   roundRect(ctx, WIDTH - 230, spotY + 96, 132, 88, 20)
   ctx.fill()
-  ctx.fillStyle = '#2c2723'
-  ctx.font = '600 18px "DM Sans", sans-serif'
+  ctx.fillStyle = '#ffffff'
+  ctx.font = `600 18px ${FONT}`
   ctx.textAlign = 'center'
   ctx.fillText('WINNER', WIDTH - 164, spotY + 148)
 
-  // Bracket
   const pathIds = path
-  drawRegion(ctx, 'east', picks, 40, 470, 'ltr', pathIds)
-  drawRegion(ctx, 'north', picks, 40, 1040, 'ltr', pathIds)
-  drawRegion(ctx, 'southeast', picks, 1420, 470, 'rtl', pathIds)
-  drawRegion(ctx, 'south', picks, 1420, 1040, 'rtl', pathIds)
+  drawRegion(ctx, 'east', picks, LEFT_X, EAST_Y, 'ltr', pathIds)
+  drawRegion(ctx, 'north', picks, LEFT_X, NORTH_Y, 'ltr', pathIds)
+  drawRegion(ctx, 'southeast', picks, RIGHT_X, EAST_Y, 'rtl', pathIds)
+  drawRegion(ctx, 'south', picks, RIGHT_X, NORTH_Y, 'rtl', pathIds)
 
-  // Center finals
   const f4a = matchTeams(MATCH_BY_ID['f4-0'], picks)
   const f4b = matchTeams(MATCH_BY_ID['f4-1'], picks)
   const f4aWin = matchWinner(MATCH_BY_ID['f4-0'], picks)
   const f4bWin = matchWinner(MATCH_BY_ID['f4-1'], picks)
   const champWin = matchWinner(MATCH_BY_ID.champ, picks)
 
-  const slotH = 36
-  const regionBlock = (slotH + 10) * 8
-  const winnerMidY = (originY: number) => originY + (regionBlock - slotH) / 2 + slotH / 2
-  const eastY = winnerMidY(470)
-  const northY = winnerMidY(1040)
-  const leftWinnerRight = 40 + 3 * (210 + 28) + 210
-  const rightWinnerLeft = 1420
+  const regionBlock = (SLOT_H + GAP_Y) * 8
+  const winnerMidY = (originY: number) => originY + (regionBlock - SLOT_H) / 2 + SLOT_H / 2
+  const eastY = winnerMidY(EAST_Y)
+  const northY = winnerMidY(NORTH_Y)
+  const leftWinnerRight = LEFT_X + REGION_W
+  const rightWinnerLeft = RIGHT_X
 
-  const centerX = 1004
-  const centerW = 392
+  const centerX = CENTER_X
+  const centerW = CENTER_W
   const drawCenterMatch = (
     top: Cuisine | null,
     bottom: Cuisine | null,
@@ -337,7 +334,7 @@ export async function renderBracketPng(
   const connect = (fromX: number, fromY: number, toX: number, toY: number, onPath: boolean) => {
     const midX = (fromX + toX) / 2
     ctx.beginPath()
-    ctx.strokeStyle = onPath ? '#c4a46a' : '#c5d0c2'
+    ctx.strokeStyle = onPath ? '#0071e3' : '#d2d2d7'
     ctx.lineWidth = onPath ? 3 : 2
     ctx.moveTo(fromX, fromY)
     ctx.lineTo(midX, fromY)
@@ -347,39 +344,39 @@ export async function renderBracketPng(
   }
 
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#2c2723'
-  ctx.font = '600 20px "DM Sans", sans-serif'
+  ctx.fillStyle = '#1d1d1f'
+  ctx.font = `600 20px ${FONT}`
   ctx.fillText('FINAL FOUR', centerX + centerW / 2, eastY - 62)
   drawCenterMatch(f4a[0], f4a[1], f4aWin, eastY, 'f4-0')
   connect(leftWinnerRight, eastY, centerX, eastY - 26, path.has('f4-0') && f4aWin?.id === f4a[0]?.id)
   connect(rightWinnerLeft, eastY, centerX + centerW, eastY - 26, path.has('f4-0') && f4aWin?.id === f4a[1]?.id)
 
-  ctx.fillStyle = '#2c2723'
-  ctx.font = '600 20px "DM Sans", sans-serif'
+  ctx.fillStyle = '#1d1d1f'
+  ctx.font = `600 20px ${FONT}`
   ctx.fillText('FINAL FOUR', centerX + centerW / 2, northY - 62)
   drawCenterMatch(f4b[0], f4b[1], f4bWin, northY, 'f4-1')
   connect(leftWinnerRight, northY, centerX, northY - 26, path.has('f4-1') && f4bWin?.id === f4b[0]?.id)
   connect(rightWinnerLeft, northY, centerX + centerW, northY - 26, path.has('f4-1') && f4bWin?.id === f4b[1]?.id)
 
   const champY = (eastY + northY) / 2
-  ctx.fillStyle = '#2c2723'
-  ctx.font = '600 20px "DM Sans", sans-serif'
+  ctx.fillStyle = '#1d1d1f'
+  ctx.font = `600 20px ${FONT}`
   ctx.fillText('CHAMPIONSHIP', centerX + centerW / 2, champY - 62)
   drawCenterMatch(f4aWin, f4bWin, champWin, champY, 'champ')
 
-  ctx.fillStyle = '#c4654a'
-  ctx.font = '700 28px Fraunces, Georgia, serif'
+  ctx.fillStyle = '#0071e3'
+  ctx.font = `600 28px ${FONT}`
   ctx.textAlign = 'center'
-  ctx.fillText(champion.name, centerX + centerW / 2, champY + 92)
-  ctx.font = '600 16px "DM Sans", sans-serif'
-  ctx.fillStyle = '#7d8b78'
-  ctx.fillText('CHAMPION', centerX + centerW / 2, champY + 116)
+  ctx.fillText(fitText(ctx, champion.dish, centerW - 12), centerX + centerW / 2, champY + 92)
+  ctx.font = `500 16px ${FONT}`
+  ctx.fillStyle = '#86868b'
+  ctx.fillText('WINNING DISH', centerX + centerW / 2, champY + 116)
 
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#8a8178'
-  ctx.font = '500 16px "DM Sans", sans-serif'
+  ctx.fillStyle = '#86868b'
+  ctx.font = `500 16px ${FONT}`
   ctx.fillText(
-    'Gold marks the champion’s path through all 31 matchups',
+    'Blue marks the winning dish’s path through all 31 matchups',
     WIDTH / 2,
     HEIGHT - 28,
   )
