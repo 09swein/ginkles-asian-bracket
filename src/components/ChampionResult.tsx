@@ -96,7 +96,7 @@ export function ChampionResult({
           <img
             src={champion.photo}
             alt={`${champion.dish}, Ginkle’s winning dish`}
-            className="dish-photo h-64 w-full object-cover sm:h-[26rem]"
+            className="dish-photo h-64 w-full object-cover object-center sm:h-[26rem]"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent px-5 pb-5 pt-16 text-white">
             <p className="text-[13px] font-medium text-gold [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">Ginkle’s winning dish</p>
