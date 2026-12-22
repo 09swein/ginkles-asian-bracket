@@ -90,22 +90,22 @@ function drawTeamSlot(
 ) {
   ctx.save()
   roundRect(ctx, x, y, w, h, 10)
-  ctx.fillStyle = options.championPath ? '#e8f1fc' : options.winner ? '#f2f2f7' : '#ffffff'
+  ctx.fillStyle = options.championPath ? '#3a2a12' : options.winner ? '#1b2740' : '#16102c'
   ctx.fill()
   ctx.lineWidth = options.championPath ? 2.5 : 1.25
-  ctx.strokeStyle = options.championPath ? '#0071e3' : 'rgba(0,0,0,0.08)'
+  ctx.strokeStyle = options.championPath ? '#ffd166' : 'rgba(0,240,255,0.22)'
   ctx.stroke()
 
   const pad = 10
   const seed = cuisine ? String(cuisine.regionSeed) : '·'
   ctx.font = `500 16px ${FONT}`
-  ctx.fillStyle = '#86868b'
+  ctx.fillStyle = '#9a88c4'
   const seedWidth = 22
   if (options.align === 'right') {
     ctx.textAlign = 'right'
     ctx.fillText(seed, x + w - pad, y + h / 2 + 5)
     ctx.font = `600 16px ${FONT}`
-    ctx.fillStyle = cuisine ? '#1d1d1f' : '#86868b'
+    ctx.fillStyle = cuisine ? '#f6f1ff' : '#9a88c4'
     ctx.textAlign = 'right'
     ctx.fillText(
       fitText(ctx, cuisine?.shortName ?? 'TBD', w - pad * 2 - seedWidth),
@@ -116,7 +116,7 @@ function drawTeamSlot(
     ctx.textAlign = 'left'
     ctx.fillText(seed, x + pad, y + h / 2 + 5)
     ctx.font = `600 16px ${FONT}`
-    ctx.fillStyle = cuisine ? '#1d1d1f' : '#86868b'
+    ctx.fillStyle = cuisine ? '#f6f1ff' : '#9a88c4'
     ctx.fillText(
       fitText(ctx, cuisine?.shortName ?? 'TBD', w - pad * 2 - seedWidth),
       x + pad + seedWidth,
@@ -144,7 +144,7 @@ function drawRegion(
   const cols = direction === 'ltr' ? [0, 1, 2, 3] : [3, 2, 1, 0]
 
   ctx.font = `600 22px ${FONT}`
-  ctx.fillStyle = '#1d1d1f'
+  ctx.fillStyle = '#f6f1ff'
   ctx.textAlign = direction === 'ltr' ? 'left' : 'right'
   const titleX = direction === 'ltr' ? originX : originX + slotW * 4 + colGap * 3
   ctx.fillText(region.name.toUpperCase(), titleX, originY - 16)
@@ -190,7 +190,7 @@ function drawRegion(
       const botY = slotY(index * 2 + 1, span / 2) + slotH / 2
       const joinY = y + slotH / 2
       ctx.beginPath()
-      ctx.strokeStyle = path.has(matchId) ? '#0071e3' : '#d2d2d7'
+      ctx.strokeStyle = path.has(matchId) ? '#ffd166' : 'rgba(157,78,221,0.45)'
       ctx.lineWidth = path.has(matchId) ? 3 : 2
       ctx.moveTo(fromX, topY)
       ctx.lineTo(midX, topY)
@@ -240,14 +240,26 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   if (!ctx) throw new Error('Canvas is unavailable')
   ctx.scale(SCALE, SCALE)
 
-  ctx.fillStyle = '#f5f5f7'
+  ctx.fillStyle = '#0b0718'
   ctx.fillRect(0, 0, WIDTH, HEIGHT)
 
-  ctx.fillStyle = '#0071e3'
+  const glowA = ctx.createRadialGradient(80, 0, 20, 80, 0, 520)
+  glowA.addColorStop(0, 'rgba(255,46,147,0.28)')
+  glowA.addColorStop(1, 'rgba(255,46,147,0)')
+  ctx.fillStyle = glowA
+  ctx.fillRect(0, 0, WIDTH, HEIGHT)
+
+  const glowB = ctx.createRadialGradient(WIDTH - 40, 20, 20, WIDTH - 40, 20, 480)
+  glowB.addColorStop(0, 'rgba(0,240,255,0.2)')
+  glowB.addColorStop(1, 'rgba(0,240,255,0)')
+  ctx.fillStyle = glowB
+  ctx.fillRect(0, 0, WIDTH, HEIGHT)
+
+  ctx.fillStyle = '#00f0ff'
   ctx.font = `500 20px ${FONT}`
   ctx.textAlign = 'left'
   ctx.fillText('GINKLE’S DINNER  ·  32 DISHES', 52, 48)
-  ctx.fillStyle = '#1d1d1f'
+  ctx.fillStyle = '#f6f1ff'
   ctx.font = `600 56px ${FONT}`
   ctx.fillText('Ginkles Asian Bracket', 50, 108)
 
@@ -256,9 +268,9 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   const spotW = WIDTH - 96
   const spotH = 280
   roundRect(ctx, spotX, spotY, spotW, spotH, 28)
-  ctx.fillStyle = '#ffffff'
+  ctx.fillStyle = '#16102c'
   ctx.fill()
-  ctx.strokeStyle = 'rgba(0,0,0,0.06)'
+  ctx.strokeStyle = 'rgba(0,240,255,0.35)'
   ctx.lineWidth = 2
   ctx.stroke()
 
@@ -269,21 +281,21 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   if (photo) drawCover(ctx, photo, spotX + 16, spotY + 16, 420, 248)
   ctx.restore()
 
-  ctx.fillStyle = '#0071e3'
+  ctx.fillStyle = '#ffd166'
   ctx.font = `500 20px ${FONT}`
   ctx.textAlign = 'left'
   ctx.fillText('GINKLE’S WINNING DISH', spotX + 464, spotY + 78)
-  ctx.fillStyle = '#1d1d1f'
+  ctx.fillStyle = '#f6f1ff'
   ctx.font = `600 52px ${FONT}`
   ctx.fillText(fitText(ctx, champion.dish, 1100), spotX + 464, spotY + 142)
-  ctx.fillStyle = '#6e6e73'
+  ctx.fillStyle = '#c9b8e8'
   ctx.font = `500 28px ${FONT}`
   ctx.fillText(champion.name, spotX + 464, spotY + 188)
-  ctx.fillStyle = '#86868b'
+  ctx.fillStyle = '#9a88c4'
   ctx.font = `500 20px ${FONT}`
   ctx.fillText('The dish that won all 31 matchups', spotX + 464, spotY + 228)
 
-  ctx.fillStyle = '#0071e3'
+  ctx.fillStyle = '#ff2e93'
   roundRect(ctx, WIDTH - 230, spotY + 96, 132, 88, 20)
   ctx.fill()
   ctx.fillStyle = '#ffffff'
@@ -334,7 +346,7 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   const connect = (fromX: number, fromY: number, toX: number, toY: number, onPath: boolean) => {
     const midX = (fromX + toX) / 2
     ctx.beginPath()
-    ctx.strokeStyle = onPath ? '#0071e3' : '#d2d2d7'
+    ctx.strokeStyle = onPath ? '#ffd166' : 'rgba(157,78,221,0.45)'
     ctx.lineWidth = onPath ? 3 : 2
     ctx.moveTo(fromX, fromY)
     ctx.lineTo(midX, fromY)
@@ -344,14 +356,14 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   }
 
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#1d1d1f'
+  ctx.fillStyle = '#f6f1ff'
   ctx.font = `600 20px ${FONT}`
   ctx.fillText('FINAL FOUR', centerX + centerW / 2, eastY - 62)
   drawCenterMatch(f4a[0], f4a[1], f4aWin, eastY, 'f4-0')
   connect(leftWinnerRight, eastY, centerX, eastY - 26, path.has('f4-0') && f4aWin?.id === f4a[0]?.id)
   connect(rightWinnerLeft, eastY, centerX + centerW, eastY - 26, path.has('f4-0') && f4aWin?.id === f4a[1]?.id)
 
-  ctx.fillStyle = '#1d1d1f'
+  ctx.fillStyle = '#f6f1ff'
   ctx.font = `600 20px ${FONT}`
   ctx.fillText('FINAL FOUR', centerX + centerW / 2, northY - 62)
   drawCenterMatch(f4b[0], f4b[1], f4bWin, northY, 'f4-1')
@@ -359,24 +371,24 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   connect(rightWinnerLeft, northY, centerX + centerW, northY - 26, path.has('f4-1') && f4bWin?.id === f4b[1]?.id)
 
   const champY = (eastY + northY) / 2
-  ctx.fillStyle = '#1d1d1f'
+  ctx.fillStyle = '#f6f1ff'
   ctx.font = `600 20px ${FONT}`
   ctx.fillText('CHAMPIONSHIP', centerX + centerW / 2, champY - 62)
   drawCenterMatch(f4aWin, f4bWin, champWin, champY, 'champ')
 
-  ctx.fillStyle = '#0071e3'
+  ctx.fillStyle = '#ffd166'
   ctx.font = `600 28px ${FONT}`
   ctx.textAlign = 'center'
   ctx.fillText(fitText(ctx, champion.dish, centerW - 12), centerX + centerW / 2, champY + 92)
   ctx.font = `500 16px ${FONT}`
-  ctx.fillStyle = '#86868b'
+  ctx.fillStyle = '#9a88c4'
   ctx.fillText('WINNING DISH', centerX + centerW / 2, champY + 116)
 
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#86868b'
+  ctx.fillStyle = '#9a88c4'
   ctx.font = `500 16px ${FONT}`
   ctx.fillText(
-    'Blue marks the winning dish’s path through all 31 matchups',
+    'Gold marks the winning dish’s path through all 31 matchups',
     WIDTH / 2,
     HEIGHT - 28,
   )

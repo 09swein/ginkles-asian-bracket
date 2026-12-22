@@ -28,10 +28,10 @@ function TeamLine({
     <div
       className={`flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-[14px] ${
         path
-          ? 'bg-[#e8f1fc] text-ink'
+          ? 'bg-gold/18 text-ink'
           : won
-            ? 'bg-[#f2f2f7] text-ink'
-            : 'bg-canvas text-ink/80'
+            ? 'bg-cyan/12 text-ink'
+            : 'bg-canvas-2/80 text-ink/80'
       }`}
     >
       <span className="min-w-0 flex-1 leading-tight">
@@ -44,7 +44,7 @@ function TeamLine({
           <span className="text-tertiary">TBD</span>
         )}
       </span>
-      {won ? <span className="text-[11px] font-semibold text-blue">W</span> : null}
+      {won ? <span className="text-[11px] font-semibold text-cyan">W</span> : null}
     </div>
   )
 }
@@ -73,11 +73,11 @@ function MatchCard({
       onClick={() => onJump(match.id)}
       className={`w-full rounded-2xl border p-2 text-left transition duration-200 ${
         current
-          ? 'border-blue bg-white shadow-sm'
+          ? 'border-cyan bg-[#16102c] shadow-[0_0_16px_rgba(0,240,255,0.22)]'
           : path
-            ? 'border-[#b7d4f5] bg-white'
-            : 'border-black/6 bg-white'
-      } ${ready ? 'hover:border-black/15' : 'cursor-default opacity-80'}`}
+            ? 'border-gold/50 bg-[#16102c]'
+            : 'border-cyan/15 bg-[#130d26]/80'
+      } ${ready ? 'hover:border-cyan/40' : 'cursor-default opacity-80'}`}
     >
       <p className="mb-1 text-[11px] font-medium text-tertiary">
         {match.round === 'champ' ? 'Championship' : match.round === 'f4' ? 'Final Four' : match.round.toUpperCase()}
@@ -162,7 +162,7 @@ export function BracketView({ picks, currentMatchId, onJump }: BracketViewProps)
   return (
     <section className="space-y-4">
       <div>
-        <p className="text-[13px] font-medium text-blue">Championship bracket</p>
+        <p className="text-[13px] font-medium text-cyan">Championship bracket</p>
         <h2 className="mt-1 text-[32px] font-semibold tracking-[-0.03em] text-ink">The full bracket</h2>
         <p className="mt-1 text-[15px] text-secondary">
           Tap any ready matchup to jump there or change a pick.

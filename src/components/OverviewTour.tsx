@@ -9,16 +9,16 @@ interface OverviewTourProps {
 
 const STEPS = [
   {
-    title: 'Help Ginkle choose',
-    body: 'A simple way to pick the right food for Ginkle. 32 Asian dishes, one winner.',
+    title: 'Ginkle’s hungry. Are you ready?',
+    body: '32 iconic Asian dishes enter. Only one plate gets to feed Ginkle tonight.',
   },
   {
-    title: 'Four regions',
-    body: 'Each region plays its own mini-bracket. The four winners meet in the Final Four.',
+    title: 'Four delicious regions',
+    body: 'Each region throws its own tasty showdown. Four champs crash the Final Four.',
   },
   {
-    title: 'Tap to vote',
-    body: 'Two dishes appear. Tap the one Ginkle would rather eat. Undo anytime.',
+    title: 'Tap. Gloat. Repeat.',
+    body: 'Two plates appear. Tap the one Ginkle would actually devour. Undo if you panic.',
   },
 ] as const
 
@@ -31,12 +31,12 @@ export function OverviewTour({ completed, complete, onStart }: OverviewTourProps
   return (
     <section className="mx-auto flex w-full max-w-lg flex-col gap-6 py-4 sm:py-8">
       <div className="text-center">
-        <p className="text-[13px] font-medium tracking-[-0.01em] text-blue">Ginkles Asian Bracket</p>
+        <p className="text-[13px] font-medium tracking-[0.14em] text-cyan uppercase">Ginkles Asian Bracket</p>
         <h1 className="mt-2 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[44px]">
           What should Ginkle eat?
         </h1>
         <p className="mx-auto mt-3 max-w-sm text-[17px] leading-snug text-secondary">
-          A calm, head-to-head way to choose dinner.
+          A neon showdown for dinner. No overthinking — just tap.
         </p>
       </div>
 
@@ -54,7 +54,7 @@ export function OverviewTour({ completed, complete, onStart }: OverviewTourProps
             >
               <span
                 className={`h-2 rounded-full transition-all duration-200 ${
-                  index === step ? 'w-5 bg-ink' : 'w-2 bg-[#d2d2d7]'
+                  index === step ? 'w-5 bg-cyan shadow-[0_0_10px_rgba(0,240,255,0.7)]' : 'w-2 bg-violet/50'
                 }`}
               />
             </button>
@@ -72,7 +72,7 @@ export function OverviewTour({ completed, complete, onStart }: OverviewTourProps
         </p>
 
         {step === 1 ? (
-          <ul className="mt-5 divide-y divide-black/6 overflow-hidden rounded-2xl bg-canvas">
+          <ul className="mt-5 divide-y divide-cyan/12 overflow-hidden rounded-2xl bg-canvas-2/80 ring-1 ring-cyan/15">
             {REGIONS.map((region) => (
               <li key={region.id} className="flex items-baseline justify-between gap-3 px-4 py-3">
                 <span className="text-[15px] font-medium text-ink">{region.name}</span>
@@ -84,16 +84,16 @@ export function OverviewTour({ completed, complete, onStart }: OverviewTourProps
 
         {step === 2 ? (
           <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-2xl bg-canvas px-2 py-3">
-              <p className="text-[20px] font-semibold tracking-[-0.03em] text-ink">32</p>
+            <div className="rounded-2xl bg-canvas-2/80 px-2 py-3 ring-1 ring-cyan/15">
+              <p className="text-[20px] font-semibold tracking-[-0.03em] text-cyan">32</p>
               <p className="mt-0.5 text-[12px] text-tertiary">Dishes</p>
             </div>
-            <div className="rounded-2xl bg-canvas px-2 py-3">
-              <p className="text-[20px] font-semibold tracking-[-0.03em] text-ink">31</p>
+            <div className="rounded-2xl bg-canvas-2/80 px-2 py-3 ring-1 ring-magenta/20">
+              <p className="text-[20px] font-semibold tracking-[-0.03em] text-magenta">31</p>
               <p className="mt-0.5 text-[12px] text-tertiary">Votes</p>
             </div>
-            <div className="rounded-2xl bg-canvas px-2 py-3">
-              <p className="text-[20px] font-semibold tracking-[-0.03em] text-ink">1</p>
+            <div className="rounded-2xl bg-canvas-2/80 px-2 py-3 ring-1 ring-gold/25">
+              <p className="text-[20px] font-semibold tracking-[-0.03em] text-gold">1</p>
               <p className="mt-0.5 text-[12px] text-tertiary">Winner</p>
             </div>
           </div>
@@ -112,7 +112,7 @@ export function OverviewTour({ completed, complete, onStart }: OverviewTourProps
             <button
               type="button"
               onClick={onStart}
-              className="apple-btn h-12 flex-1 rounded-full bg-blue px-5 text-[17px] font-medium text-white hover:bg-blue-press"
+              className="apple-btn neon-cta h-12 flex-1 rounded-full px-5 text-[17px] font-semibold"
             >
               {startLabel}
             </button>
@@ -120,7 +120,7 @@ export function OverviewTour({ completed, complete, onStart }: OverviewTourProps
             <button
               type="button"
               onClick={() => setStep((value) => Math.min(STEPS.length - 1, value + 1))}
-              className="apple-btn h-12 flex-1 rounded-full bg-blue px-5 text-[17px] font-medium text-white hover:bg-blue-press"
+              className="apple-btn neon-cta h-12 flex-1 rounded-full px-5 text-[17px] font-semibold"
             >
               Next
             </button>
@@ -131,7 +131,7 @@ export function OverviewTour({ completed, complete, onStart }: OverviewTourProps
       <button
         type="button"
         onClick={onStart}
-        className="apple-btn mx-auto text-[15px] font-medium text-blue"
+        className="apple-btn mx-auto text-[15px] font-medium text-cyan"
       >
         {complete ? 'Skip to champion' : completed > 0 ? 'Skip to voting' : 'Skip tour'}
       </button>

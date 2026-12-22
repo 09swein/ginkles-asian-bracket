@@ -3,6 +3,7 @@ import { BracketView } from './components/BracketView'
 import { ChampionResult } from './components/ChampionResult'
 import { MatchupVote } from './components/MatchupVote'
 import { OverviewTour } from './components/OverviewTour'
+import { RoundComplete } from './components/RoundComplete'
 import { useTournament } from './hooks/useTournament'
 
 export default function App() {
@@ -36,7 +37,7 @@ export default function App() {
                 type="button"
                 onClick={tournament.undo}
                 disabled={!tournament.canUndo}
-                className="apple-btn inline-flex h-9 items-center gap-1 rounded-full bg-white/80 px-3 text-[13px] font-medium text-ink ring-1 ring-black/6 disabled:opacity-35"
+                className="apple-btn inline-flex h-9 items-center gap-1 rounded-full bg-white/8 px-3 text-[13px] font-medium text-ink ring-1 ring-cyan/25 disabled:opacity-35"
               >
                 <Undo2 size={14} />
                 Undo
@@ -44,7 +45,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={confirmReset}
-                className="apple-btn inline-flex h-9 items-center gap-1 rounded-full bg-white/80 px-3 text-[13px] font-medium text-ink ring-1 ring-black/6"
+                className="apple-btn inline-flex h-9 items-center gap-1 rounded-full bg-white/8 px-3 text-[13px] font-medium text-ink ring-1 ring-cyan/25"
               >
                 <RotateCcw size={14} />
                 Reset
@@ -58,7 +59,7 @@ export default function App() {
                 type="button"
                 onClick={() => tournament.setView(tournament.complete && !tournament.currentMatch ? 'result' : 'vote')}
                 className={`apple-btn rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                  tournament.view === 'vote' ? 'bg-white text-ink shadow-sm' : 'text-secondary'
+                  tournament.view === 'vote' ? 'bg-cyan text-[#0b0718] shadow-[0_0_14px_rgba(0,240,255,0.35)]' : 'text-secondary'
                 }`}
               >
                 Vote
@@ -67,7 +68,7 @@ export default function App() {
                 type="button"
                 onClick={() => tournament.setView('bracket')}
                 className={`apple-btn rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                  tournament.view === 'bracket' ? 'bg-white text-ink shadow-sm' : 'text-secondary'
+                  tournament.view === 'bracket' ? 'bg-cyan text-[#0b0718] shadow-[0_0_14px_rgba(0,240,255,0.35)]' : 'text-secondary'
                 }`}
               >
                 Bracket
@@ -77,7 +78,7 @@ export default function App() {
                   type="button"
                   onClick={() => tournament.setView('result')}
                   className={`apple-btn rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                    tournament.view === 'result' ? 'bg-white text-ink shadow-sm' : 'text-secondary'
+                    tournament.view === 'result' ? 'bg-gold text-[#0b0718] shadow-[0_0_14px_rgba(255,209,102,0.35)]' : 'text-secondary'
                   }`}
                 >
                   Champion
@@ -113,7 +114,7 @@ export default function App() {
             <p className="text-[28px] font-semibold tracking-[-0.03em] text-ink">The bracket is complete.</p>
             <button
               type="button"
-              className="apple-btn mt-4 h-12 rounded-full bg-blue px-5 text-[17px] font-medium text-white"
+              className="apple-btn neon-cta mt-4 h-12 rounded-full px-5 text-[17px] font-medium"
               onClick={() => tournament.setView('result')}
             >
               See the champion
@@ -143,6 +144,13 @@ export default function App() {
           Dish photos from Wikimedia Commons, Unsplash, and Pexels.
         </footer>
       )}
+
+      {tournament.celebration ? (
+        <RoundComplete
+          milestone={tournament.celebration}
+          onDismiss={tournament.dismissCelebration}
+        />
+      ) : null}
     </div>
   )
 }

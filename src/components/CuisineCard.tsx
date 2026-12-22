@@ -19,9 +19,9 @@ export function CuisineCard({ cuisine, selected, fill, onPick }: CuisineCardProp
         interactive ? 'cursor-pointer active:scale-[0.985]' : 'cursor-default'
       } ${
         selected
-          ? 'ring-2 ring-blue shadow-[0_10px_28px_rgba(0,113,227,0.18)]'
-          : 'ring-1 ring-black/6'
-      } ${fill ? 'max-md:h-full max-md:min-h-0' : ''} bg-[#1d1d1f]`}
+          ? 'ring-2 ring-cyan shadow-[0_0_24px_rgba(0,240,255,0.38)]'
+          : 'ring-1 ring-cyan/20'
+      } ${fill ? 'max-md:h-full max-md:min-h-0' : ''} bg-[#130d26]`}
     >
       <div className={`relative overflow-hidden ${fill ? 'max-md:h-full max-md:min-h-[8.5rem] md:aspect-[4/3]' : 'aspect-[4/5] sm:aspect-[5/4]'}`}>
         <img
