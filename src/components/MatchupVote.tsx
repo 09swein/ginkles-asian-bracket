@@ -34,18 +34,13 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
 
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-2 md:gap-4">
-      <div className="flex items-end justify-between gap-3 px-0.5">
-        <div>
-          <p className="text-[13px] font-medium text-tertiary">
-            {progress.roundName} · {progress.matchNumber} of {progress.matchCount}
-          </p>
-          <h2 className="mt-0.5 text-[22px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
-            Which would Ginkle rather eat?
-          </h2>
-        </div>
-        <p className="pb-0.5 text-[13px] font-medium text-tertiary">
-          {progress.completed} / 31
+      <div className="px-0.5">
+        <p className="text-[13px] font-medium text-tertiary">
+          {progress.roundName} · {progress.matchNumber} of {progress.matchCount}
         </p>
+        <h2 className="mt-0.5 text-[22px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
+          Which would Ginkle rather eat?
+        </h2>
       </div>
 
       <div className="h-1 overflow-hidden rounded-full bg-fill">

@@ -41,17 +41,23 @@ export function OverviewTour({ completed, complete, onStart }: OverviewTourProps
       </div>
 
       <div className="apple-card rounded-[28px] p-5 sm:p-7">
-        <div className="mb-5 flex items-center justify-center gap-2" aria-hidden="true">
+        <div className="mb-4 flex items-center justify-center gap-1" role="tablist" aria-label="Tour steps">
           {STEPS.map((item, index) => (
             <button
               key={item.title}
               type="button"
-              aria-label={`Go to step ${index + 1}`}
+              role="tab"
+              aria-selected={index === step}
+              aria-label={`Step ${index + 1}: ${item.title}`}
               onClick={() => setStep(index)}
-              className={`h-2 rounded-full transition-all duration-200 ${
-                index === step ? 'w-5 bg-ink' : 'w-2 bg-[#d2d2d7]'
-              }`}
-            />
+              className="apple-btn flex h-8 w-8 items-center justify-center"
+            >
+              <span
+                className={`h-2 rounded-full transition-all duration-200 ${
+                  index === step ? 'w-5 bg-ink' : 'w-2 bg-[#d2d2d7]'
+                }`}
+              />
+            </button>
           ))}
         </div>
 

@@ -91,7 +91,7 @@ export default function App() {
         </header>
       )}
 
-      <main className={`px-3 sm:px-6 ${voting ? 'flex min-h-0 flex-1 flex-col py-2 sm:py-4' : 'flex-1 py-3 sm:py-5'} ${overview ? 'safe-top safe-bottom' : ''}`}>
+      <main className={`px-3 sm:px-6 ${voting ? 'flex min-h-0 flex-1 flex-col py-2 sm:py-4' : 'flex-1 py-3 sm:py-5'} ${overview ? 'safe-top safe-bottom flex items-center' : ''}`}>
         {overview ? (
           <OverviewTour
             completed={tournament.completed}

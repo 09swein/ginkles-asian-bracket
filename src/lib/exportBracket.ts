@@ -10,9 +10,20 @@ import {
 } from './bracket'
 
 const WIDTH = 2400
-const HEIGHT = 1680
+const HEIGHT = 1500
 const SCALE = 2
 const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif'
+const SLOT_W = 232
+const SLOT_H = 38
+const GAP_Y = 12
+const COL_GAP = 18
+const LEFT_X = 32
+const REGION_W = SLOT_W * 4 + COL_GAP * 3
+const RIGHT_X = WIDTH - LEFT_X - REGION_W
+const EAST_Y = 490
+const NORTH_Y = 960
+const CENTER_W = 332
+const CENTER_X = LEFT_X + REGION_W + 16
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -93,23 +104,23 @@ function drawTeamSlot(
   if (options.align === 'right') {
     ctx.textAlign = 'right'
     ctx.fillText(seed, x + w - pad, y + h / 2 + 5)
-    ctx.font = `600 18px ${FONT}`
+    ctx.font = `600 16px ${FONT}`
     ctx.fillStyle = cuisine ? '#1d1d1f' : '#86868b'
     ctx.textAlign = 'right'
     ctx.fillText(
       fitText(ctx, cuisine?.shortName ?? 'TBD', w - pad * 2 - seedWidth),
       x + w - pad - seedWidth,
-      y + h / 2 + 6,
+      y + h / 2 + 5,
     )
   } else {
     ctx.textAlign = 'left'
     ctx.fillText(seed, x + pad, y + h / 2 + 5)
-    ctx.font = `600 18px ${FONT}`
+    ctx.font = `600 16px ${FONT}`
     ctx.fillStyle = cuisine ? '#1d1d1f' : '#86868b'
     ctx.fillText(
       fitText(ctx, cuisine?.shortName ?? 'TBD', w - pad * 2 - seedWidth),
       x + pad + seedWidth,
-      y + h / 2 + 6,
+      y + h / 2 + 5,
     )
   }
   ctx.restore()
@@ -126,10 +137,10 @@ function drawRegion(
 ) {
   const region = REGIONS.find((item) => item.id === regionId)!
   const teams = regionTeams(regionId)
-  const slotW = 210
-  const slotH = 36
-  const gapY = 10
-  const colGap = 28
+  const slotW = SLOT_W
+  const slotH = SLOT_H
+  const gapY = GAP_Y
+  const colGap = COL_GAP
   const cols = direction === 'ltr' ? [0, 1, 2, 3] : [3, 2, 1, 0]
 
   ctx.font = `600 22px ${FONT}`
@@ -281,10 +292,10 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   ctx.fillText('WINNER', WIDTH - 164, spotY + 148)
 
   const pathIds = path
-  drawRegion(ctx, 'east', picks, 40, 470, 'ltr', pathIds)
-  drawRegion(ctx, 'north', picks, 40, 1040, 'ltr', pathIds)
-  drawRegion(ctx, 'southeast', picks, 1420, 470, 'rtl', pathIds)
-  drawRegion(ctx, 'south', picks, 1420, 1040, 'rtl', pathIds)
+  drawRegion(ctx, 'east', picks, LEFT_X, EAST_Y, 'ltr', pathIds)
+  drawRegion(ctx, 'north', picks, LEFT_X, NORTH_Y, 'ltr', pathIds)
+  drawRegion(ctx, 'southeast', picks, RIGHT_X, EAST_Y, 'rtl', pathIds)
+  drawRegion(ctx, 'south', picks, RIGHT_X, NORTH_Y, 'rtl', pathIds)
 
   const f4a = matchTeams(MATCH_BY_ID['f4-0'], picks)
   const f4b = matchTeams(MATCH_BY_ID['f4-1'], picks)
@@ -292,16 +303,15 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   const f4bWin = matchWinner(MATCH_BY_ID['f4-1'], picks)
   const champWin = matchWinner(MATCH_BY_ID.champ, picks)
 
-  const slotH = 36
-  const regionBlock = (slotH + 10) * 8
-  const winnerMidY = (originY: number) => originY + (regionBlock - slotH) / 2 + slotH / 2
-  const eastY = winnerMidY(470)
-  const northY = winnerMidY(1040)
-  const leftWinnerRight = 40 + 3 * (210 + 28) + 210
-  const rightWinnerLeft = 1420
+  const regionBlock = (SLOT_H + GAP_Y) * 8
+  const winnerMidY = (originY: number) => originY + (regionBlock - SLOT_H) / 2 + SLOT_H / 2
+  const eastY = winnerMidY(EAST_Y)
+  const northY = winnerMidY(NORTH_Y)
+  const leftWinnerRight = LEFT_X + REGION_W
+  const rightWinnerLeft = RIGHT_X
 
-  const centerX = 1004
-  const centerW = 392
+  const centerX = CENTER_X
+  const centerW = CENTER_W
   const drawCenterMatch = (
     top: Cuisine | null,
     bottom: Cuisine | null,
@@ -357,7 +367,7 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   ctx.fillStyle = '#0071e3'
   ctx.font = `600 28px ${FONT}`
   ctx.textAlign = 'center'
-  ctx.fillText(fitText(ctx, champion.dish, 380), centerX + centerW / 2, champY + 92)
+  ctx.fillText(fitText(ctx, champion.dish, centerW - 12), centerX + centerW / 2, champY + 92)
   ctx.font = `500 16px ${FONT}`
   ctx.fillStyle = '#86868b'
   ctx.fillText('WINNING DISH', centerX + centerW / 2, champY + 116)

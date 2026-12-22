@@ -83,8 +83,8 @@ function MatchCard({
         {match.round === 'champ' ? 'Championship' : match.round === 'f4' ? 'Final Four' : match.round.toUpperCase()}
       </p>
       <div className="space-y-1">
-        <TeamLine cuisine={a} won={winner?.id === a?.id} path={path && winner?.id === a?.id} />
-        <TeamLine cuisine={b} won={winner?.id === b?.id} path={path && winner?.id === b?.id} />
+        <TeamLine cuisine={a} won={Boolean(winner && a && winner.id === a.id)} path={Boolean(path && winner && a && winner.id === a.id)} />
+        <TeamLine cuisine={b} won={Boolean(winner && b && winner.id === b.id)} path={Boolean(path && winner && b && winner.id === b.id)} />
       </div>
     </button>
   )
