@@ -6,7 +6,7 @@ import {
   type RegionId,
 } from '../data/cuisines'
 
-export type RoundId = 'r32' | 's16' | 'e8' | 'f4' | 'champ'
+export type RoundId = 'r16' | 'e8' | 'f4' | 'champ'
 
 export type MatchSource =
   | { kind: 'seed'; cuisineId: string }
@@ -26,18 +26,15 @@ export const ROUND_META: Record<
   RoundId,
   { name: string; short: string; matchCount: number }
 > = {
-  r32: { name: 'Round of 32', short: 'R32', matchCount: 16 },
-  s16: { name: 'Sweet 16', short: 'S16', matchCount: 8 },
+  r16: { name: 'Round of 16', short: 'R16', matchCount: 8 },
   e8: { name: 'Elite 8', short: 'E8', matchCount: 4 },
   f4: { name: 'Final Four', short: 'F4', matchCount: 2 },
   champ: { name: 'Championship', short: 'Final', matchCount: 1 },
 }
 
 const REGION_PAIRINGS: Array<[number, number]> = [
-  [1, 8],
-  [4, 5],
-  [3, 6],
-  [2, 7],
+  [1, 4],
+  [2, 3],
 ]
 
 function seedSource(region: RegionId, regionSeed: number): MatchSource {
@@ -54,35 +51,12 @@ function buildMatches(): MatchDef[] {
   for (const region of REGIONS) {
     REGION_PAIRINGS.forEach(([a, b], index) => {
       matches.push({
-        id: `r32-${region.id}-${index}`,
-        round: 'r32',
+        id: `r16-${region.id}-${index}`,
+        round: 'r16',
         region: region.id,
-        label: `${region.name} · Round of 32`,
+        label: `${region.name} · Round of 16`,
         sources: [seedSource(region.id, a), seedSource(region.id, b)],
       })
-    })
-  }
-
-  for (const region of REGIONS) {
-    matches.push({
-      id: `s16-${region.id}-0`,
-      round: 's16',
-      region: region.id,
-      label: `${region.name} · Sweet 16`,
-      sources: [
-        winnerSource(`r32-${region.id}-0`),
-        winnerSource(`r32-${region.id}-1`),
-      ],
-    })
-    matches.push({
-      id: `s16-${region.id}-1`,
-      round: 's16',
-      region: region.id,
-      label: `${region.name} · Sweet 16`,
-      sources: [
-        winnerSource(`r32-${region.id}-2`),
-        winnerSource(`r32-${region.id}-3`),
-      ],
     })
   }
 
@@ -93,8 +67,8 @@ function buildMatches(): MatchDef[] {
       region: region.id,
       label: `${region.name} · Elite 8`,
       sources: [
-        winnerSource(`s16-${region.id}-0`),
-        winnerSource(`s16-${region.id}-1`),
+        winnerSource(`r16-${region.id}-0`),
+        winnerSource(`r16-${region.id}-1`),
       ],
     })
   }
@@ -102,14 +76,14 @@ function buildMatches(): MatchDef[] {
   matches.push({
     id: 'f4-0',
     round: 'f4',
-    label: 'Final Four · East vs Northern',
-    sources: [winnerSource('e8-east'), winnerSource('e8-north')],
+    label: 'Final Four · Japanese vs Chinese Classics',
+    sources: [winnerSource('e8-japanese'), winnerSource('e8-chinese')],
   })
   matches.push({
     id: 'f4-1',
     round: 'f4',
-    label: 'Final Four · Southeast vs South',
-    sources: [winnerSource('e8-southeast'), winnerSource('e8-south')],
+    label: 'Final Four · Korean & Hot Pot vs Southeast & Himalayan',
+    sources: [winnerSource('e8-korean'), winnerSource('e8-southeast')],
   })
   matches.push({
     id: 'champ',
@@ -123,11 +97,13 @@ function buildMatches(): MatchDef[] {
 
 export const MATCHES: MatchDef[] = buildMatches()
 
+export const TOTAL_MATCHES = MATCHES.length
+
 export const MATCH_BY_ID: Record<string, MatchDef> = Object.fromEntries(
   MATCHES.map((match) => [match.id, match]),
 )
 
-export const ROUND_ORDER: RoundId[] = ['r32', 's16', 'e8', 'f4', 'champ']
+export const ROUND_ORDER: RoundId[] = ['r16', 'e8', 'f4', 'champ']
 
 export function matchesForRound(round: RoundId): MatchDef[] {
   return MATCHES.filter((match) => match.round === round)
@@ -265,5 +241,5 @@ export function roundProgress(picks: Picks, match: MatchDef): {
 }
 
 export function regionTeams(region: RegionId): Cuisine[] {
-  return [1, 8, 4, 5, 3, 6, 2, 7].map((seed) => cuisineByRegionSeed(region, seed))
+  return [1, 4, 2, 3].map((seed) => cuisineByRegionSeed(region, seed))
 }

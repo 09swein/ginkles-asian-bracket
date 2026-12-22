@@ -14,7 +14,7 @@ import {
 } from '../lib/bracket'
 import { milestoneForRound, type RoundMilestone } from '../lib/milestones'
 
-const STORAGE_KEY = 'ginkles-asian-bracket-v1'
+const STORAGE_KEY = 'ginkles-asian-bracket-v2'
 
 export type ViewId = 'overview' | 'vote' | 'bracket' | 'result'
 

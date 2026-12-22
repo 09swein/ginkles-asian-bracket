@@ -8,12 +8,12 @@ interface OverviewTourProps {
 
 const STEPS = [
   {
-    title: '32 plates enter',
+    title: '16 plates enter',
     body: 'One hungry legend.',
   },
   {
-    title: 'Four regions clash',
-    body: 'Four champs. Final Four.',
+    title: 'Four brackets clash',
+    body: 'Japanese. Chinese. Korean. Southeast.',
   },
   {
     title: 'Tap. Repeat.',

@@ -2,7 +2,7 @@
 
 A calm, mobile-friendly way to help choose the right food for Ginkle to eat.
 
-Play head-to-head matchups across 32 Asian cuisines, watch the championship bracket fill in, then export a shareable PNG.
+Play head-to-head matchups across 16 Asian cuisines, watch the championship bracket fill in, then export a shareable PNG.
 
 ## Run locally
 

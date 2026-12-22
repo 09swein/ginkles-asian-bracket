@@ -48,7 +48,7 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
       <div className="h-1 overflow-hidden rounded-full bg-fill">
         <div
           className="h-full rounded-full bg-gradient-to-r from-cyan via-violet to-magenta transition-all duration-300"
-          style={{ width: `${(progress.completed / 31) * 100}%` }}
+          style={{ width: `${(progress.completed / 15) * 100}%` }}
         />
       </div>
 
