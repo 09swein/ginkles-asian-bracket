@@ -6,30 +6,22 @@ interface RoundCompleteProps {
   onDismiss: () => void
 }
 
-const ACCENT: Record<RoundMilestone['accent'], { ring: string; text: string; glow: string; bar: string }> = {
+const ACCENT: Record<RoundMilestone['accent'], { ring: string; glow: string }> = {
   cyan: {
     ring: 'border-cyan',
-    text: 'text-cyan',
     glow: 'shadow-[0_0_40px_rgba(0,240,255,0.35)]',
-    bar: 'bg-cyan',
   },
   violet: {
     ring: 'border-violet',
-    text: 'text-violet',
     glow: 'shadow-[0_0_40px_rgba(157,78,221,0.4)]',
-    bar: 'bg-violet',
   },
   magenta: {
     ring: 'border-magenta',
-    text: 'text-magenta',
     glow: 'shadow-[0_0_40px_rgba(255,46,147,0.4)]',
-    bar: 'bg-magenta',
   },
   gold: {
     ring: 'border-gold',
-    text: 'text-gold',
     glow: 'shadow-[0_0_40px_rgba(255,209,102,0.38)]',
-    bar: 'bg-gold',
   },
 }
 
@@ -107,38 +99,19 @@ export function RoundComplete({ milestone, onDismiss }: RoundCompleteProps) {
           <div className={`round-burst absolute left-1/2 top-6 h-36 w-36 -translate-x-1/2 rounded-full border border-dashed ${accent.ring} opacity-70`} />
         </div>
 
-        <p className={`relative text-[13px] font-semibold uppercase tracking-[0.18em] ${accent.text}`}>
-          Round complete
-        </p>
-        <h2 id="round-complete-title" className="relative mt-2 text-[30px] font-semibold leading-tight tracking-[-0.03em] text-ink">
-          {milestone.unlocked}
+        <h2
+          id="round-complete-title"
+          className="relative mt-8 text-[30px] font-semibold leading-tight tracking-[-0.03em] text-ink"
+        >
+          Ginny is getting Hungry.
         </h2>
-        <p className={`relative mt-2 text-[20px] font-semibold tracking-[-0.02em] ${accent.text}`}>
-          {milestone.hype}
-        </p>
-        <p className="relative mx-auto mt-2 max-w-[18rem] text-[15px] leading-snug text-secondary">
-          {milestone.detail}
-        </p>
-
-        <div className="relative mt-5">
-          <div className="mb-1.5 flex items-center justify-between text-[12px] font-medium text-tertiary">
-            <span>Bracket progress</span>
-            <span>{milestone.completed} / 31</span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-fill">
-            <div
-              className={`round-progress-fill h-full origin-left rounded-full ${accent.bar}`}
-              style={{ width: `${(milestone.completed / 31) * 100}%` }}
-            />
-          </div>
-        </div>
 
         <button
           type="button"
           onClick={onDismiss}
           className="apple-btn neon-cta relative mt-6 h-12 w-full rounded-full text-[17px] font-semibold"
         >
-          Keep Going
+          Keep Going!
         </button>
       </div>
     </div>

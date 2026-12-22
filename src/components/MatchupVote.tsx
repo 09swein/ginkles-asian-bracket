@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { matchTeams, roundProgress, type MatchDef, type Picks } from '../lib/bracket'
+import { ginkleNameForMatch } from '../lib/nicknames'
 import { CuisineCard } from './CuisineCard'
 
 interface MatchupVoteProps {
@@ -12,6 +13,7 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
   const [left, right] = matchTeams(match, picks)
   const progress = roundProgress(picks, match)
   const existing = picks[match.id]
+  const diner = ginkleNameForMatch(match.id)
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -38,8 +40,8 @@ export function MatchupVote({ match, picks, onPick }: MatchupVoteProps) {
         <p className="text-[13px] font-medium text-cyan">
           {progress.roundName} · {progress.matchNumber} of {progress.matchCount}
         </p>
-        <h2 className="mt-0.5 text-[22px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
-          Which would Ginkle rather eat?
+        <h2 className="mt-0.5 text-[20px] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[28px]">
+          What would you rather eat with {diner}?
         </h2>
       </div>
 
