@@ -86,7 +86,7 @@ export default function App() {
               ) : null}
             </div>
             <span className="ml-auto text-[13px] font-medium text-tertiary">
-              {tournament.completed} / 31
+              {tournament.completed} / 15
             </span>
           </div>
         </header>
