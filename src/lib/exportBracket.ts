@@ -20,11 +20,11 @@ const COL_GAP = 18
 const LEFT_X = 36
 const REGION_W = SLOT_W * 3 + COL_GAP * 2
 const RIGHT_X = WIDTH - LEFT_X - REGION_W
-const TOP_Y = 196
-const BOTTOM_Y = 1048
+const TOP_Y = 188
+const BOTTOM_Y = 1188
 const CENTER_W = 320
 const CENTER_X = (WIDTH - CENTER_W) / 2
-const PHOTO_SIZE = 460
+const PHOTO_SIZE = 440
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -278,7 +278,7 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
   const rightWinnerLeft = RIGHT_X
 
   const photoX = (WIDTH - PHOTO_SIZE) / 2
-  const photoY = (HEIGHT - PHOTO_SIZE) / 2 - 8
+  const photoY = (HEIGHT - PHOTO_SIZE) / 2
   const photo = imageMap[champion.id]
 
   ctx.save()
@@ -307,9 +307,9 @@ export async function renderBracketPng(picks: Picks): Promise<Blob> {
 
   const centerX = CENTER_X
   const centerW = CENTER_W
-  const f4TopY = 292
-  const champY = photoY + PHOTO_SIZE + 176
-  const f4BotY = champY + 136
+  const f4TopY = topY
+  const champY = photoY - 118
+  const f4BotY = bottomY
 
   const drawCenterMatch = (
     top: Cuisine | null,

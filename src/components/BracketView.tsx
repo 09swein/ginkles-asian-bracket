@@ -55,12 +55,14 @@ function MatchCard({
   current,
   path,
   onJump,
+  showRoundLabel = true,
 }: {
   match: MatchDef
   picks: Picks
   current: boolean
   path: boolean
   onJump: (matchId: string) => void
+  showRoundLabel?: boolean
 }) {
   const [a, b] = matchTeams(match, picks)
   const winner = matchWinner(match, picks)
@@ -79,15 +81,17 @@ function MatchCard({
             : 'border-cyan/15 bg-[#130d26]/80'
       } ${ready ? 'hover:border-cyan/40' : 'cursor-default opacity-80'}`}
     >
-      <p className="mb-1.5 text-[11px] font-medium text-tertiary">
-        {match.round === 'champ'
-          ? 'Championship'
-          : match.round === 'f4'
-            ? 'Final Four'
-            : match.round === 'e8'
-              ? 'Elite 8'
-              : 'Round of 16'}
-      </p>
+      {showRoundLabel ? (
+        <p className="mb-1.5 text-[11px] font-medium text-tertiary">
+          {match.round === 'champ'
+            ? 'Championship'
+            : match.round === 'f4'
+              ? 'Final Four'
+              : match.round === 'e8'
+                ? 'Elite 8'
+                : 'Round of 16'}
+        </p>
+      ) : null}
       <div className="space-y-1.5">
         <TeamLine cuisine={a} won={Boolean(winner && a && winner.id === a.id)} path={Boolean(path && winner && a && winner.id === a.id)} />
         <TeamLine cuisine={b} won={Boolean(winner && b && winner.id === b.id)} path={Boolean(path && winner && b && winner.id === b.id)} />
@@ -115,9 +119,9 @@ function RegionBracket({
 
   return (
     <section className="apple-card rounded-[24px] p-4 sm:p-5">
-      <div className="mb-4 flex items-baseline justify-between gap-3">
+      <div className="mb-4">
         <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-ink">{region.name}</h3>
-        <p className="text-[13px] text-tertiary">{region.blurb}</p>
+        <p className="mt-1 text-[13px] text-tertiary">{region.blurb}</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-3">
@@ -130,6 +134,7 @@ function RegionBracket({
               current={currentMatchId === match.id}
               path={path.has(match.id)}
               onJump={onJump}
+              showRoundLabel={false}
             />
           ))}
         </div>
@@ -141,6 +146,7 @@ function RegionBracket({
             current={currentMatchId === e8.id}
             path={path.has(e8.id)}
             onJump={onJump}
+            showRoundLabel={false}
           />
         </div>
       </div>
@@ -183,17 +189,17 @@ export function BracketView({ picks, currentMatchId, onJump }: BracketViewProps)
           onJump={onJump}
         />
         <MatchCard
-          match={MATCH_BY_ID.champ}
-          picks={picks}
-          current={currentMatchId === 'champ'}
-          path={path.has('champ')}
-          onJump={onJump}
-        />
-        <MatchCard
           match={MATCH_BY_ID['f4-1']}
           picks={picks}
           current={currentMatchId === 'f4-1'}
           path={path.has('f4-1')}
+          onJump={onJump}
+        />
+        <MatchCard
+          match={MATCH_BY_ID.champ}
+          picks={picks}
+          current={currentMatchId === 'champ'}
+          path={path.has('champ')}
           onJump={onJump}
         />
       </div>
