@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --color-paper: #f7f3ee;
+  --color-paper-2: #efe8de;
+  --color-ink: #2c2723;
+  --color-forest: #3f5348;
+  --color-sage: #7d8b78;
+  --color-gold: #c4a46a;
+  --color-terra: #c4654a;
+  --color-line: #e4d9cc;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(196, 164, 106, 0.16), transparent 55%),
+    radial-gradient(700px 360px at 100% 0%, rgba(125, 139, 120, 0.12), transparent 50%),
+    #f7f3ee;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.editorial-card {
+  background: #fffdfb;
+  border: 1px solid rgba(44, 39, 35, 0.06);
+  box-shadow: 0 12px 32px rgba(44, 39, 35, 0.06);
+}
+
+.dish-photo {
+  filter: contrast(1.05) saturate(1.08);
+}
